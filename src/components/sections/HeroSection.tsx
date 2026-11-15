@@ -90,13 +90,15 @@ export const HeroSection: React.FC = () => {
               <div className="flex-1 flex flex-col items-center justify-center relative my-6">
                 <div className="absolute inset-0 bg-gradient-to-b from-accent/5 via-transparent to-cyanAccent/5 rounded-xl border border-content-border/40 pointer-events-none" />
                 
-                {/* Monogram Box */}
-                <div className="relative z-10 w-24 h-24 rounded-2xl bg-surface-card border-2 border-content-border flex items-center justify-center shadow-lg group-hover:border-accent transition-colors">
-                  <span className="font-mono text-3xl font-extrabold text-content-primary tracking-tighter">
-                    AC
-                  </span>
-                  <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-cyanAccent animate-ping" />
-                  <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-cyanAccent" />
+                {/* Brand Logo Box */}
+                <div className="relative z-10 w-28 h-28 rounded-full bg-surface-card border-2 border-content-border/80 flex items-center justify-center shadow-xl group-hover:border-accent transition-all duration-300 overflow-hidden p-1 bg-gradient-to-b from-surface-card to-surface-elevated">
+                  <img
+                    src="/images/circleLogo.png"
+                    alt="Asliddin Choriyev Logo"
+                    className="w-full h-full object-cover rounded-full transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-cyanAccent animate-ping" />
+                  <div className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-cyanAccent" />
                 </div>
 
                 <div className="mt-6 text-center space-y-1">

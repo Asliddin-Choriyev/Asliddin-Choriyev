@@ -68,10 +68,12 @@ export const Navbar: React.FC = () => {
             className="flex items-center gap-3 group focus:outline-none"
             aria-label="Asliddin Choriyev - Home"
           >
-            <div className="w-10 h-10 rounded-lg bg-surface-card border border-content-border group-hover:border-accent/50 flex items-center justify-center transition-all duration-200">
-              <span className="font-mono font-bold text-sm text-content-primary group-hover:text-accent">
-                AC
-              </span>
+            <div className="w-10 h-10 rounded-full bg-surface-card border border-content-border group-hover:border-accent/60 flex items-center justify-center overflow-hidden transition-all duration-200 shadow-sm shrink-0">
+              <img
+                src="/images/circleLogo.png"
+                alt="Asliddin Choriyev Logo"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-semibold tracking-tight text-content-primary group-hover:text-accent transition-colors">

@@ -23,8 +23,12 @@ export const Footer: React.FC = () => {
           {/* Identity & Core Philosophy */}
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-surface-card border border-content-border flex items-center justify-center">
-                <span className="font-mono font-bold text-xs text-accent">AC</span>
+              <div className="w-8 h-8 rounded-full bg-surface-card border border-content-border flex items-center justify-center overflow-hidden shrink-0">
+                <img
+                  src="/images/circleLogo.png"
+                  alt="Asliddin Choriyev Logo"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <span className="font-bold text-base tracking-tight text-content-primary">
                 Asliddin Choriyev
