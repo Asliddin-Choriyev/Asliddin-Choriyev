@@ -1,4 +1,8 @@
 export type ProjectStatus =
+  | 'In Development'
+  | 'Concept Development'
+  | 'University Project'
+  | 'Ongoing'
   | 'Exploring'
   | 'Planning'
   | 'In Progress'

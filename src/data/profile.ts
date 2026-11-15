@@ -2,56 +2,83 @@ import { ProfileData } from '../types';
 
 export const profileData: ProfileData = {
   name: 'Asliddin Choriyev',
-  role: 'Student of IT for Business',
-  academicStatus: 'Foundation Digital Technologies (progressing towards Bachelor’s)',
+  role: 'University Student',
+  academicStatus: 'First Year Student',
   university: 'University of Digital Economics and Agrotechnologies (UDEA)',
-  collaborator: 'Coventry University, UK',
-  academicDirection: 'IT for Business',
-  positioning: 'BUSINESS × TECHNOLOGY × INNOVATION',
-  positioningStatement: 'Exploring the intersection of business, technology, and innovation.',
-  location: 'Tashkent, Uzbekistan',
+  collaborator: 'Coventry University, United Kingdom',
+  academicDirection: 'Foundation Digital Technologies → IT for Business',
+  positioning: 'Technology & Innovation',
+  headline: 'Building at the Intersection of Technology & Innovation.',
+  alternativeHeadline: 'Learning. Building. Experimenting.',
+  shortDescription:
+    'A university student at UDEA in collaboration with Coventry University, exploring artificial intelligence, programming, software development, and digital innovation.',
+  personalPhilosophy:
+    'I believe the best way to learn technology is to build with it. I enjoy experimenting, solving problems, exploring new possibilities, and continuously developing through practical experience.',
+  location: 'Uzbekistan',
+  studyFormat: 'Full-time',
+  languageOfInstruction: 'English',
   narrativeBio: [
-    'I am a university student studying Foundation Digital Technologies at the University of Digital Economics and Agrotechnologies (UDEA) in collaborative partnership with Coventry University (UK), progressing towards a bachelor’s degree in IT for Business.',
-    'I have a genuine curiosity about how software engineering and business strategy connect. Rather than viewing technology purely as syntax or business as abstract theory, I am working to understand how analytical thinking and modern software tools can combine to address practical everyday challenges.',
-    'At this stage of my academic path, I prioritize hands-on experimentation and continuous self-directed learning—writing Python scripts, testing local open-weight AI tools, and applying structured business analysis frameworks (such as SWOT, PESTEL, and Porter’s Five Forces) to conceptual projects.'
+    'I am a university student at the University of Digital Economics and Agrotechnologies (UDEA), studying through a programme delivered in collaboration with Coventry University.',
+    'I am interested in technology, programming, artificial intelligence, software development, and innovation. I enjoy experimenting with new technologies, developing personal projects, exploring AI capabilities, and turning ideas into practical digital solutions.',
+    'My experience includes working with Python, exploring C++, experimenting with locally hosted AI models, and developing personal software projects.',
+    'Beyond technology, I actively value teamwork, volunteering, student engagement, and participating in university initiatives. I believe in learning through practice, building real projects, sharing knowledge, and continuously improving my abilities.',
   ],
-  problemSolvingApproach: [
+  languages: [
     {
-      title: 'Analytical Diagnosis',
-      statusLabel: 'Active Development',
-      description: 'Learning to systematically dissect business problems before writing code. Practicing how to distinguish whether a bottleneck stems from workflow structure, data fragmentation, or technology limits.'
+      language: 'Uzbek',
+      proficiency: 'Native',
+      description: 'First language / native fluency',
     },
     {
-      title: 'Data-Driven Reasoning',
-      statusLabel: 'Active Development',
-      description: 'Developing the discipline to ground decisions in objective metrics, user observations, and quantitative logic rather than untested assumptions.'
+      language: 'English',
+      proficiency: 'Multilevel B2 Qualification',
+      description: 'Actively improving academic and professional communication in an English-taught curriculum.',
     },
-    {
-      title: 'Practical Prototyping',
-      statusLabel: 'Demonstrated in Projects',
-      description: 'Translating concepts into tangible exploratory code. Demonstrated through practical experiments with local AI assistant workflows, Python scripting, and structured task automation.'
-    },
-    {
-      title: 'Curiosity & Continuous Improvement',
-      statusLabel: 'Personal Mindset',
-      description: 'Approaching every academic challenge with humility and enthusiasm. Actively seeking feedback from mentors and peers to continuously strengthen analytical and coding fundamentals.'
-    }
   ],
   interests: [
-    'Business & Technology Integration',
-    'Software Development Fundamentals',
-    'Artificial Intelligence & Local Models',
-    'Business Analysis (SWOT, PESTEL, Porter’s 5 Forces)',
-    'Digital Transformation Principles',
-    'Product Thinking & Prototyping',
-    'Data-Driven Decision Making',
-    'Educational Software Concepts'
+    'Artificial Intelligence',
+    'Local Language Models',
+    'Personal AI Agents',
+    'Python Development',
+    'C++ Programming',
+    'Software Development',
+    'Web Technologies',
+    'Telegram Bots',
+    'Automation',
+    'Competitive Programming',
+    'Technology Innovation',
+    'Educational Technology',
+    'Entrepreneurship',
+    'International Education',
+    'Volunteering & Community Activities',
   ],
-  longTermAmbitions: [
-    'Target: Competitive international summer schools and academic exchange opportunities',
-    'Target: Academic scholarships and research initiatives in digital economics and technology',
-    'Target: Practical student internships in business analysis, technology, and product development',
-    'Target: Participating in collegiate hackathons, case competitions, and innovation challenges',
-    'Target: Building practical digital product prototypes addressing regional transit and education needs'
-  ]
+  futureGoals: [
+    'Participating in international summer schools',
+    'Applying for academic & merit scholarships',
+    'Securing software and technology internships',
+    'Participating in collegiate programming competitions',
+    'Building useful software and AI projects',
+    'Continuously improving programming and algorithmic abilities',
+    'Developing personal and collaborative digital projects',
+    'Expanding an international academic and professional network',
+    'Contributing meaningfully to university and community initiatives',
+  ],
+  learningPrinciples: [
+    {
+      title: 'Learning Through Practice',
+      description: 'The best way to master technology is to build working code and test ideas hands-on.',
+    },
+    {
+      title: 'Building Real Projects',
+      description: 'Focusing on practical utilities, AI agents, and tools that solve genuine everyday needs.',
+    },
+    {
+      title: 'Teamwork & Engagement',
+      description: 'Actively participating in university volunteering, hackathons, and collaborative problem-solving.',
+    },
+    {
+      title: 'Continuous Improvement',
+      description: 'Expanding foundations into advanced C++, algorithms, data structures, and intelligent agents.',
+    },
+  ],
 };

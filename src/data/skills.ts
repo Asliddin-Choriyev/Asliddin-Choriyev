@@ -2,117 +2,129 @@ import { SkillGroup } from '../types';
 
 export const skillsData: SkillGroup[] = [
   {
-    id: 'business',
-    title: 'Business & Strategic Analysis',
-    badge: 'Analytical Frameworks',
-    description: 'Systematic frameworks and models used to dissect market dynamics, assess competitive posture, and structure commercial decisions.',
-    skills: [
-      {
-        name: 'Business Analysis',
-        context: 'Deconstructing organizational workflows, gathering requirements, and mapping functional systems to strategic objectives.',
-        category: 'Business'
-      },
-      {
-        name: 'SWOT Analysis',
-        context: 'Evaluating internal capabilities against external market vectors to determine strategic viability.',
-        category: 'Business'
-      },
-      {
-        name: 'PESTEL / STEEPLE Analysis',
-        context: 'Evaluating political, economic, socio-cultural, technological, and legal macro-environments.',
-        category: 'Business'
-      },
-      {
-        name: 'Porter’s Five Forces',
-        context: 'Evaluating industry competition, supplier leverage, buyer power, and threat of substitutes.',
-        category: 'Business'
-      },
-      {
-        name: 'Strategic Management',
-        context: 'Foundations of corporate strategy, value chain optimization, and sustainable competitive positioning.',
-        category: 'Business'
-      },
-      {
-        name: 'Product Thinking',
-        context: 'Validating problem-solution fit, user persona formulation, and iterative roadmap prioritization.',
-        category: 'Business'
-      },
-      {
-        name: 'Business Planning',
-        context: 'Structuring revenue models, cost structures, unit economics, and operational resource requirements.',
-        category: 'Business'
-      }
-    ]
-  },
-  {
-    id: 'technical',
-    title: 'Technical & Software Foundations',
-    badge: 'Implementation & Code',
-    description: 'Programming languages, engineering fundamentals, and modern developer tooling used to translate concepts into working prototypes.',
+    id: 'programming',
+    title: 'Programming',
+    badge: 'Languages & Code',
+    description:
+      'Core programming languages applied to practical software development, algorithm practice, and personal utility projects.',
     skills: [
       {
         name: 'Python',
-        context: 'Algorithm development, data manipulation, automation scripting, and local AI model integration.',
-        category: 'Technical'
+        context: 'Practical programming and personal projects: automation scripts, AI tool integration, and desktop utilities.',
+        category: 'Programming',
       },
       {
-        name: 'HTML5, CSS3 & Modern JavaScript',
-        context: 'Building accessible, semantic, responsive, and performance-oriented web user interfaces.',
-        category: 'Technical'
+        name: 'C++',
+        context: 'Foundational knowledge, currently improving through competitive programming and algorithmic problem-solving.',
+        category: 'Programming',
       },
       {
-        name: 'Git & GitHub',
-        context: 'Source code versioning, commit discipline, feature branching, and collaborative workflows.',
-        category: 'Technical'
+        name: 'HTML, CSS & JavaScript',
+        context: 'Web development exploration: building responsive interfaces and interactive client-side web components.',
+        category: 'Programming',
+      },
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'Artificial Intelligence',
+    badge: 'Models & Tooling',
+    description:
+      'Hands-on experimentation with open-weight language models, prompt orchestration, and AI-assisted workflows.',
+    skills: [
+      {
+        name: 'AI Models',
+        context: 'Deploying and running quantized open-weight models (Qwen, Llama) locally for desktop tasks.',
+        category: 'Artificial Intelligence',
+      },
+      {
+        name: 'LLM Experimentation',
+        context: 'Testing local inference workflows via Ollama, evaluating prompt engineering and response parsing.',
+        category: 'Artificial Intelligence',
       },
       {
         name: 'AI-Assisted Development',
-        context: 'Leveraging modern LLM tooling for rapid prototyping, test-case brainstorming, and code refactoring.',
-        category: 'Technical'
+        context: 'Leveraging AI developer assistants to accelerate prototyping, explore implementations, and refactor code.',
+        category: 'Artificial Intelligence',
       },
       {
-        name: 'Software Fundamentals',
-        context: 'Understanding computational complexity, data structures, modular software architecture, and API consumption.',
-        category: 'Technical'
-      }
-    ]
+        name: 'AI Tool Integration',
+        context: 'Connecting language model outputs to structured execution loops and desktop application commands.',
+        category: 'Artificial Intelligence',
+      },
+    ],
   },
   {
-    id: 'professional',
-    title: 'Professional & Collaborative Competencies',
-    badge: 'Execution & Leadership',
-    description: 'Interpersonal, research, and communication strengths that enable effective collaboration across multi-disciplinary teams.',
+    id: 'software-dev',
+    title: 'Software & Development',
+    badge: 'Prototypes & Tooling',
+    description:
+      'Practical software engineering tooling, bot development, and reproducible local development environments.',
     skills: [
       {
-        name: 'Analytical Thinking',
-        context: 'Breaking down complex ambiguous questions into verifiable hypotheses and logical components.',
-        category: 'Professional'
+        name: 'Personal AI Agent Development',
+        context: 'Designing interactive agent loops that safely execute local computer tasks with user confirmation.',
+        category: 'Software & Development',
       },
       {
-        name: 'Structured Problem Solving',
-        context: 'Root-cause diagnosis, eliminating assumptions, and evaluating tradeoffs between practical alternatives.',
-        category: 'Professional'
+        name: 'Telegram Bot Development',
+        context: 'Building interactive automated bots on Telegram for utility workflows and user interaction.',
+        category: 'Software & Development',
       },
       {
-        name: 'Written & Verbal Communication',
-        context: 'Presenting technical conclusions clearly to non-technical stakeholders and articulating business logic.',
-        category: 'Professional'
+        name: 'Website Development',
+        context: 'Creating clean, responsive, and performance-focused web interfaces with modern frontend tooling.',
+        category: 'Software & Development',
       },
       {
-        name: 'Cross-functional Teamwork',
-        context: 'Collaborating effectively with designers, developers, and academic peers under sprint deadlines.',
-        category: 'Professional'
+        name: 'Python Automation',
+        context: 'Writing scripts to automate local desktop operations, file actions, and computational workflows.',
+        category: 'Software & Development',
       },
       {
-        name: 'Presentation & Pitching',
-        context: 'Communicating project proposals, business cases, and technical demonstrations persuasively.',
-        category: 'Professional'
+        name: 'Local Development Environments',
+        context: 'Configuring Windows environments, terminal CLI tools, virtual environments, and local model servers.',
+        category: 'Software & Development',
       },
       {
-        name: 'Academic Research & Synthesis',
-        context: 'Evaluating primary sources, academic literature, and empirical data to ground product arguments.',
-        category: 'Professional'
-      }
-    ]
-  }
+        name: 'Git & GitHub',
+        context: 'Version control, commit discipline, branch management, and tracking project histories.',
+        category: 'Software & Development',
+      },
+    ],
+  },
+  {
+    id: 'currently-learning',
+    title: 'Currently Learning',
+    badge: 'Active Growth',
+    description:
+      'Active areas of ongoing study, deeper algorithmic training, and advancing software engineering capabilities.',
+    skills: [
+      {
+        name: 'Advanced C++ Syntax',
+        context: 'Deepening understanding of memory management, standard library algorithms, and modern C++ practices.',
+        category: 'Currently Learning',
+      },
+      {
+        name: 'Algorithms & Data Structures',
+        context: 'Studying sorting, searching, graph traversal, trees, and dynamic programming for competitive programming.',
+        category: 'Currently Learning',
+      },
+      {
+        name: 'Competitive Programming',
+        context: 'Practicing speed, problem decomposition, and algorithmic rigor for collegiate programming contests.',
+        category: 'Currently Learning',
+      },
+      {
+        name: 'More Advanced Software Development',
+        context: 'Expanding modular system design, clean architecture, and reliable software construction principles.',
+        category: 'Currently Learning',
+      },
+      {
+        name: 'Building More Capable AI Agents',
+        context: 'Exploring structured tool use, memory mechanisms, and multi-step desktop task automation.',
+        category: 'Currently Learning',
+      },
+    ],
+  },
 ];

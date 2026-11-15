@@ -29,9 +29,13 @@ export function getAllProjects(options?: { includeDrafts?: boolean }): ProjectEn
  */
 export function getProjectBySlug(slug: string): ProjectEntry | undefined {
   const normalizedSlug = slug.trim().toLowerCase();
-  return getAllProjects({ includeDrafts: true }).find(
-    (project) => project.slug.toLowerCase() === normalizedSlug
-  );
+  return getAllProjects({ includeDrafts: true }).find((project) => {
+    const pSlug = project.slug.toLowerCase();
+    return (
+      pSlug === normalizedSlug ||
+      (pSlug === 'jarvis-personal-ai-assistant' && normalizedSlug === 'personal-ai-assistant')
+    );
+  });
 }
 
 /**

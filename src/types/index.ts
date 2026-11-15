@@ -1,28 +1,11 @@
-export type ProjectStatus = 'Concept' | 'In Progress' | 'Completed';
-export type ProjectCategory = 'All' | 'Business Analysis' | 'Software & AI' | 'Product Concepts';
+export type ProjectStatus = 'Concept' | 'In Progress' | 'Completed' | 'In Development' | 'University Project' | 'Ongoing';
+export type ProjectCategory = 'All' | 'Artificial Intelligence' | 'Educational Technology' | 'Web Development';
 
 export interface ProjectLink {
   label: string;
   url: string;
   type: 'github' | 'demo' | 'document' | 'external';
   isPlaceholder?: boolean;
-}
-
-export interface Project {
-  id: string;
-  title: string;
-  category: 'Business Analysis' | 'Software & AI' | 'Product Concepts';
-  status: ProjectStatus;
-  tagline: string;
-  shortDescription: string;
-  problem: string;
-  solution: string;
-  technologies: string[];
-  personalContribution: string;
-  keyHighlights: string[];
-  links: ProjectLink[];
-  featured: boolean;
-  stageNote?: string;
 }
 
 export interface AcademicMilestone {
@@ -45,6 +28,8 @@ export interface EducationInfo {
   academicDirection: string;
   period: string;
   location: string;
+  studyFormat: string;
+  languageOfInstruction: string;
   overview: string;
   milestones: AcademicMilestone[];
   coreCompetencies: string[];
@@ -53,7 +38,7 @@ export interface EducationInfo {
 export interface SkillItem {
   name: string;
   context: string;
-  category: 'Business' | 'Technical' | 'Professional';
+  category: 'Programming' | 'Artificial Intelligence' | 'Software & Development' | 'Currently Learning';
 }
 
 export interface SkillGroup {
@@ -69,11 +54,12 @@ export interface ActivityItem {
   title: string;
   organization: string;
   period: string;
-  category: 'University' | 'Hackathon' | 'Competition' | 'Volunteering' | 'Initiative';
+  category: 'Competitive Programming' | 'Volunteering' | 'University' | 'Hackathon' | 'Initiative';
   status: 'Upcoming / Target' | 'Active' | 'Completed';
   description: string;
   learningOutcome?: string;
   placeholderNote?: string;
+  highlights?: string[];
 }
 
 export interface CertificateItem {
@@ -99,7 +85,7 @@ export interface InsightArticle {
 }
 
 export interface SocialLink {
-  platform: 'GitHub' | 'LinkedIn' | 'Telegram' | 'Email';
+  platform: 'Personal Email' | 'University Email' | 'GitHub' | 'LinkedIn' | 'Telegram' | 'Email';
   url: string;
   handle: string;
   label: string;
@@ -107,9 +93,9 @@ export interface SocialLink {
   isPlaceholder?: boolean;
 }
 
-export interface ProblemSolvingPrinciple {
-  title: string;
-  statusLabel: 'Demonstrated in Projects' | 'Active Development' | 'Personal Mindset';
+export interface LanguageItem {
+  language: string;
+  proficiency: string;
   description: string;
 }
 
@@ -121,10 +107,19 @@ export interface ProfileData {
   collaborator: string;
   academicDirection: string;
   positioning: string;
-  positioningStatement: string;
+  headline: string;
+  alternativeHeadline: string;
+  shortDescription: string;
+  personalPhilosophy: string;
+  location: string;
+  studyFormat: string;
+  languageOfInstruction: string;
   narrativeBio: string[];
   interests: string[];
-  longTermAmbitions: string[];
-  problemSolvingApproach: ProblemSolvingPrinciple[];
-  location: string;
+  languages: LanguageItem[];
+  futureGoals: string[];
+  learningPrinciples: {
+    title: string;
+    description: string;
+  }[];
 }

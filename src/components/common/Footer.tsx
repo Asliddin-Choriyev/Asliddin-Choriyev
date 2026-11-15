@@ -1,6 +1,5 @@
 import React from 'react';
 import { socialLinks } from '../../data/socials';
-import { ArrowUpRight } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon, TelegramIcon, EmailIcon } from './Icons';
 
 export const Footer: React.FC = () => {
@@ -12,10 +11,8 @@ export const Footer: React.FC = () => {
         return <LinkedInIcon className="w-4 h-4" />;
       case 'Telegram':
         return <TelegramIcon className="w-4 h-4" />;
-      case 'Email':
-        return <EmailIcon className="w-4 h-4" />;
       default:
-        return <ArrowUpRight className="w-4 h-4" />;
+        return <EmailIcon className="w-4 h-4" />;
     }
   };
 
@@ -34,11 +31,11 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-sm text-content-secondary max-w-md leading-relaxed">
-              Foundation Digital Technologies &bull; IT for Business at UDEA in academic partnership with Coventry University, UK. Exploring the intersection of business strategy, software architecture, and artificial intelligence.
+              Foundation Digital Technologies &bull; IT for Business at UDEA in academic collaboration with Coventry University, UK. Building at the intersection of technology, software development, and innovation.
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-card border border-content-border font-mono text-[11px] text-accent">
               <span className="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-pulse" />
-              <span>Available for academic collaboration & internships</span>
+              <span>Available for student initiatives &amp; collaboration</span>
             </div>
           </div>
 

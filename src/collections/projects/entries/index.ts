@@ -1,19 +1,21 @@
 import { ProjectEntry } from '../types';
-import { businessWorldsEntry } from './business-worlds';
-import { localTaxiAggregatorEntry } from './local-taxi-aggregator';
-import { personalAiAssistantEntry } from './personal-ai-assistant';
+import { jarvisAiAssistant } from './jarvis-ai-assistant';
+import { businessWorlds } from './business-worlds';
+import { examSprint } from './examsprint';
+import { webDigitalExperiments } from './web-digital-experiments';
 
 /**
  * Project Collection Registry
  * 
- * To add a new project (5th, 10th, 20th, etc.):
- * 1. Create a new entry file in this directory (e.g., `my-new-project.ts`).
- * 2. Import and append it to `allRawProjects` below.
- * 
- * ZERO React component or presentation code changes required.
+ * Featured Projects directly from Asliddin Choriyev's profile:
+ * 01. Jarvis — Personal AI Assistant (Artificial Intelligence)
+ * 02. Business Worlds (Educational Technology / Simulation)
+ * 03. ExamSprint (Educational Technology / Team Project)
+ * 04. Web Development & Digital Experiments (Web Development / Software)
  */
 export const allRawProjects: ProjectEntry[] = [
-  businessWorldsEntry,
-  localTaxiAggregatorEntry,
-  personalAiAssistantEntry,
+  jarvisAiAssistant,
+  businessWorlds,
+  examSprint,
+  webDigitalExperiments,
 ];

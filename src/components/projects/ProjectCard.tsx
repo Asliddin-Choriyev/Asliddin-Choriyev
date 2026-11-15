@@ -13,14 +13,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
   const getStatusVariant = (status: ProjectStatus): 'amber' | 'cyan' | 'emerald' | 'default' => {
     switch (status) {
       case 'Prototype':
+      case 'Completed':
+      case 'Ongoing':
         return 'emerald';
+      case 'In Development':
       case 'In Progress':
+      case 'University Project':
         return 'cyan';
+      case 'Concept Development':
       case 'Exploring':
       case 'Planning':
         return 'amber';
-      case 'Completed':
-        return 'emerald';
       default:
         return 'default';
     }

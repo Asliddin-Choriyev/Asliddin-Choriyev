@@ -42,7 +42,18 @@ export function validateProject(project: unknown): ValidationResult {
     errors.push('Field "tags" must be an array of strings');
   }
 
-  const validStatuses = ['Exploring', 'Planning', 'In Progress', 'Prototype', 'Completed', 'Archived'];
+  const validStatuses = [
+    'In Development',
+    'Concept Development',
+    'University Project',
+    'Ongoing',
+    'Exploring',
+    'Planning',
+    'In Progress',
+    'Prototype',
+    'Completed',
+    'Archived',
+  ];
   if (!p.status || !validStatuses.includes(p.status)) {
     errors.push(`Invalid status. Must be one of: ${validStatuses.join(', ')}`);
   }

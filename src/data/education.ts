@@ -3,52 +3,59 @@ import { EducationInfo } from '../types';
 export const educationData: EducationInfo = {
   institution: 'University of Digital Economics and Agrotechnologies (UDEA)',
   collaborator: 'Coventry University, United Kingdom',
-  qualification: 'Foundation Digital Technologies',
+  qualification: 'Foundation Digital Technologies → Progression to IT for Business',
   academicDirection: 'IT for Business',
-  period: 'Enrolled / Active Student',
+  period: '2024 — Present (First Year)',
   location: 'Tashkent, Uzbekistan',
-  overview: 'Enrolled in the collaborative educational program delivered by UDEA in academic partnership with Coventry University (UK). The program provides foundational training integrating computing technologies with business principles.',
+  studyFormat: 'Full-time',
+  languageOfInstruction: 'English',
+  overview:
+    'My academic journey combines digital technologies and business education within an international university collaboration between UDEA and Coventry University (UK). Delivered entirely in English, the programme provides foundational training in computing, computational logic, and technology-driven business management.',
   milestones: [
     {
-      id: 'foundation-stage',
+      id: 'foundation-current',
       stage: 'Foundation Digital Technologies',
       institution: 'University of Digital Economics and Agrotechnologies (UDEA)',
       partnership: 'In academic collaboration with Coventry University, UK',
       direction: 'IT for Business Academic Direction',
-      period: 'Current Academic Stage',
+      period: '2024 — Present (First Year / Full-time)',
       status: 'Current',
-      overview: 'Building core capabilities in computing fundamentals and business problem analysis. Developing disciplined study habits, programming basics, and an understanding of how technology supports modern organizations.',
+      overview:
+        'Building core capabilities in computing fundamentals, computational logic, software development basics, and technology systems for modern business.',
       keyStudyAreas: [
         'Software development fundamentals & computational logic',
         'Information systems and digital infrastructure',
-        'Business analysis and analytical frameworks',
-        'Quantitative methods and data reasoning'
-      ]
-    },
-    {
-      id: 'undergraduate-progression',
-      stage: 'Undergraduate Degree Progression',
-      institution: 'University of Digital Economics and Agrotechnologies (UDEA)',
-      partnership: 'Coventry University, UK Collaborative Pathway',
-      direction: 'Progressing towards Bachelor’s Degree (IT for Business)',
-      period: 'Academic Progression Target',
-      status: 'Progression Target',
-      overview: 'Future academic pathway progressing towards a bachelor’s degree. Specific curriculum modules will be updated once officially confirmed by the university.',
-      keyStudyAreas: [
-        'Formal curriculum modules will be documented upon official course enrollment'
+        'Quantitative methods and data reasoning',
+        'Foundations of technology in business organizations',
       ],
       interestAreas: [
-        'Advanced digital transformation strategy',
-        'Product management & user experience',
-        'Applied AI in commerce & automation',
-        'Enterprise data analytics'
-      ]
-    }
+        'Applied Artificial Intelligence & local LLMs',
+        'Algorithmic problem-solving & data structures',
+        'Practical software prototyping',
+      ],
+    },
+    {
+      id: 'degree-progression',
+      stage: 'Undergraduate Degree Progression',
+      institution: 'Coventry University Collaboration Pathway',
+      partnership: 'Progressing towards Bachelor’s Degree (IT for Business)',
+      direction: 'Full Degree Stage',
+      period: 'Academic Progression Target',
+      status: 'Progression Target',
+      overview:
+        'Future academic pathway progressing towards a bachelor’s degree in IT for Business. Course modules will be updated following formal course registration.',
+      keyStudyAreas: [
+        'Enterprise data systems & software architecture',
+        'Digital transformation & technology management',
+        'Applied artificial intelligence in commerce',
+        'Product development & user experience',
+      ],
+    },
   ],
   coreCompetencies: [
-    'Communicating effectively across both technical and business contexts',
-    'Analyzing business challenges and structuring practical solution requirements',
-    'Applying strategic frameworks to evaluate ideas and concepts',
-    'Proactive self-study in modern programming tools and emerging technology'
-  ]
+    'Communicating effectively across technical and international academic contexts',
+    'Applying computational thinking to practical software development challenges',
+    'Self-directed study in programming (Python, C++) and modern developer tooling',
+    'Active participation in university volunteering and collaborative student projects',
+  ],
 };

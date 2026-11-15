@@ -1,31 +1,41 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { SectionHeading } from '../common/SectionHeading';
 import { Card } from '../common/Card';
 import { socialLinks } from '../../data/socials';
 import { GitHubIcon, LinkedInIcon, TelegramIcon, EmailIcon } from '../common/Icons';
-import { Send, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { Send, ArrowUpRight, CheckCircle2, Mail, GraduationCap } from 'lucide-react';
 
 const getIcon = (platform: string) => {
   switch (platform) {
-    case 'GitHub': return <GitHubIcon className="w-5 h-5" />;
-    case 'LinkedIn': return <LinkedInIcon className="w-5 h-5" />;
-    case 'Telegram': return <TelegramIcon className="w-5 h-5" />;
-    case 'Email': return <EmailIcon className="w-5 h-5" />;
-    default: return <ArrowUpRight className="w-5 h-5" />;
+    case 'GitHub':
+      return <GitHubIcon className="w-5 h-5" />;
+    case 'LinkedIn':
+      return <LinkedInIcon className="w-5 h-5" />;
+    case 'Telegram':
+      return <TelegramIcon className="w-5 h-5" />;
+    case 'University Email':
+      return <GraduationCap className="w-5 h-5 text-accent" />;
+    default:
+      return <EmailIcon className="w-5 h-5" />;
   }
 };
 
 export const ContactSection: React.FC = () => {
-  const [copied, setCopied] = useState(false);
-  const emailRef = useRef<HTMLSpanElement>(null);
+  const [copiedPersonal, setCopiedPersonal] = useState(false);
+  const [copiedUni, setCopiedUni] = useState(false);
 
-  const emailLink = socialLinks.find((s) => s.platform === 'Email');
-  const email = emailLink?.handle ?? '';
+  const personalEmail = 'asliddinchoriyev0828@gmail.com';
+  const universityEmail = 'choriyeva@uni.coventry.ac.uk';
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(email).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+  const copyToClipboard = (text: string, isUni: boolean) => {
+    navigator.clipboard.writeText(text).then(() => {
+      if (isUni) {
+        setCopiedUni(true);
+        setTimeout(() => setCopiedUni(false), 2000);
+      } else {
+        setCopiedPersonal(true);
+        setTimeout(() => setCopiedPersonal(false), 2000);
+      }
     });
   };
 
@@ -33,14 +43,14 @@ export const ContactSection: React.FC = () => {
     <section id="contact" className="relative py-24 md:py-32 border-t border-content-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="07 // Get in Touch"
-          title="Contact & Collaboration"
-          subtitle="Open to academic collaboration, internship opportunities, hackathon partnerships, and mentorship conversations."
+          eyebrow="07 // GET IN TOUCH"
+          title="Contact & Communication"
+          subtitle="Open to academic discussions, student volunteering initiatives, hackathons, and internship opportunities."
           alignment="center"
         />
 
         <div className="max-w-4xl mx-auto">
-          {/* Primary CTA */}
+          {/* Primary CTA Card */}
           <Card hoverEffect={false} className="p-8 md:p-12 text-center mb-10">
             <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 mb-6">
               <Send className="w-6 h-6 text-accent" />
@@ -51,44 +61,61 @@ export const ContactSection: React.FC = () => {
             </h3>
 
             <p className="text-content-secondary text-sm md:text-base max-w-lg mx-auto mb-6 leading-relaxed">
-              Whether you&rsquo;re interested in discussing a project idea, academic collaboration, or an internship opportunity &mdash; I&rsquo;d be happy to hear from you.
+              Whether you&rsquo;re interested in discussing a software project, university collaboration, or internship opportunities &mdash; I&rsquo;d be glad to connect.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <a
-                href={emailLink?.url ?? '#'}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-accent text-canvas font-semibold text-sm hover:bg-accent-hover transition-colors"
+                href={`mailto:${personalEmail}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-canvas font-semibold text-xs uppercase font-mono tracking-wider hover:bg-accent-hover transition-colors"
               >
-                <EmailIcon className="w-4 h-4" />
-                Send Email
+                <Mail className="w-4 h-4" />
+                Email Me Directly
               </a>
               <button
-                onClick={copyEmail}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-surface-elevated text-content-primary font-semibold text-sm border border-content-border hover:border-accent/40 transition-all"
+                onClick={() => copyToClipboard(personalEmail, false)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-elevated text-content-primary font-mono text-xs border border-content-border hover:border-accent/40 transition-all"
+                title="Click to copy personal email"
               >
-                {copied ? (
+                {copiedPersonal ? (
                   <>
                     <CheckCircle2 className="w-4 h-4 text-emeraldAccent" />
-                    Copied!
+                    <span>Personal Copied!</span>
                   </>
                 ) : (
                   <>
-                    <span ref={emailRef} className="font-mono text-xs text-content-secondary">
-                      {email}
-                    </span>
+                    <span className="text-content-secondary">{personalEmail}</span>
+                    <span className="text-[10px] text-accent uppercase tracking-wider ml-1">Copy</span>
+                  </>
+                )}
+              </button>
+              <button
+                onClick={() => copyToClipboard(universityEmail, true)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-elevated text-content-primary font-mono text-xs border border-content-border hover:border-accent/40 transition-all"
+                title="Click to copy university email"
+              >
+                {copiedUni ? (
+                  <>
+                    <CheckCircle2 className="w-4 h-4 text-emeraldAccent" />
+                    <span>Uni Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-content-secondary">{universityEmail}</span>
+                    <span className="text-[10px] text-accent uppercase tracking-wider ml-1">Copy</span>
                   </>
                 )}
               </button>
             </div>
           </Card>
 
-          {/* Social Channels */}
+          {/* Social & University Channels Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {socialLinks.map((link) => (
               <a
                 key={link.platform}
                 href={link.url}
-                target="_blank"
+                target={link.url.startsWith('mailto:') ? '_self' : '_blank'}
                 rel="noopener noreferrer"
                 className="group"
               >
@@ -110,12 +137,12 @@ export const ContactSection: React.FC = () => {
             ))}
           </div>
 
-          {/* Availability Note */}
+          {/* Availability Status */}
           <div className="mt-10 text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-card border border-content-border">
               <span className="w-2 h-2 rounded-full bg-emeraldAccent animate-pulse" />
               <span className="font-mono text-xs text-content-secondary">
-                Available for academic collaboration &amp; internship discussions
+                Full-time student &bull; Open for collaborative academic &amp; software projects
               </span>
             </div>
           </div>
