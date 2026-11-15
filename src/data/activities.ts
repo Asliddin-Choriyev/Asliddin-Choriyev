@@ -37,22 +37,5 @@ export const activitiesData: ActivityItem[] = [
       'Supporting university student initiatives',
     ],
   },
-  {
-    id: 'activity-internships-summer-schools',
-    title: 'International Academic & Career Milestones',
-    organization: 'Global Academic & Technology Initiatives',
-    period: 'Active Preparation / Target',
-    category: 'Initiative',
-    status: 'Upcoming / Target',
-    description:
-      'Actively preparing applications for international summer schools, academic scholarships, technology internships, and collegiate programming competitions.',
-    learningOutcome:
-      'Expanding international academic exposure, securing industry attachments, and broadening professional horizons.',
-    highlights: [
-      'Targeting competitive international summer schools',
-      'Preparing scholarship applications in digital technologies',
-      'Pursuing software engineering and tech internships',
-      'Expanding international peer and mentor network',
-    ],
-  },
+
 ];

@@ -12,7 +12,7 @@ export const AboutSection: React.FC = () => {
         <SectionHeading
           eyebrow="01 // ABOUT ME & PERSPECTIVE"
           title="Learning by Building Real Projects"
-          subtitle="University student at UDEA in collaboration with Coventry University, exploring artificial intelligence, programming, software development, and digital innovation."
+          subtitle="Exploring artificial intelligence, programming, software development, and digital innovation through hands-on projects."
         />
 
         {/* Narrative & Positioning Grid */}

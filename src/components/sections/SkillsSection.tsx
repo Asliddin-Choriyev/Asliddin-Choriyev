@@ -20,7 +20,7 @@ export const SkillsSection: React.FC = () => {
     <section id="skills" className="relative py-24 md:py-32 border-t border-content-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="04 // TECHNICAL EXPERTISE & LEARNING"
+          eyebrow="04 // SKILLS & TOOLS"
           title="Technical Skills & Focus Areas"
           subtitle="Practical programming, local artificial intelligence experimentation, software development tools, and active algorithmic training."
         />

@@ -12,7 +12,7 @@ export const EducationSection: React.FC = () => {
         <SectionHeading
           eyebrow="02 // ACADEMIC FOUNDATION"
           title="Education & Collaborative Degree Journey"
-          subtitle="University of Digital Economics and Agrotechnologies (UDEA) in academic partnership with Coventry University (United Kingdom)."
+          subtitle="My academic journey combining digital technologies and business education within an international university collaboration."
         />
 
         {/* Institutional Partnership Overview Card */}

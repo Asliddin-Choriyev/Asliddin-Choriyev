@@ -31,12 +31,8 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-sm text-content-secondary max-w-md leading-relaxed">
-              Foundation Digital Technologies &bull; IT for Business at UDEA in academic collaboration with Coventry University, UK. Building at the intersection of technology, software development, and innovation.
+              Student developer building at the intersection of technology, software development, and innovation.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-card border border-content-border font-mono text-[11px] text-accent">
-              <span className="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-pulse" />
-              <span>Available for student initiatives &amp; collaboration</span>
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -47,22 +43,22 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-sm">
               <li>
                 <a href="#about" className="text-content-secondary hover:text-accent transition-colors">
-                  About Philosophy
+                  About &amp; Approach
                 </a>
               </li>
               <li>
                 <a href="#education" className="text-content-secondary hover:text-accent transition-colors">
-                  Education & Modules
+                  Education &amp; Pathway
                 </a>
               </li>
               <li>
                 <a href="#projects" className="text-content-secondary hover:text-accent transition-colors">
-                  Projects & Case Studies
+                  Projects &amp; Case Studies
                 </a>
               </li>
               <li>
                 <a href="#skills" className="text-content-secondary hover:text-accent transition-colors">
-                  Competency Matrix
+                  Skills &amp; Tooling
                 </a>
               </li>
               <li>
@@ -111,7 +107,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Colophon */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-content-muted">
           <div>
-            &copy; {new Date().getFullYear()} Asliddin Choriyev. Designed with analytical rigor.
+            &copy; {new Date().getFullYear()} Asliddin Choriyev. Learning, building, and experimenting.
           </div>
           <div className="flex items-center gap-4">
             <span>Built with React + TypeScript + Tailwind</span>

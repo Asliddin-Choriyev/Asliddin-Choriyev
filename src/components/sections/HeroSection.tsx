@@ -1,23 +1,9 @@
 import React from 'react';
 import { profileData } from '../../data/profile';
-import { socialLinks } from '../../data/socials';
 import { Button } from '../common/Button';
-import { ArrowDown, ArrowUpRight, Compass, Sparkles } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon, TelegramIcon, EmailIcon } from '../common/Icons';
+import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
 
 export const HeroSection: React.FC = () => {
-  const getIcon = (platform: string) => {
-    switch (platform) {
-      case 'GitHub':
-        return <GitHubIcon className="w-4 h-4" />;
-      case 'LinkedIn':
-        return <LinkedInIcon className="w-4 h-4" />;
-      case 'Telegram':
-        return <TelegramIcon className="w-4 h-4" />;
-      default:
-        return <EmailIcon className="w-4 h-4" />;
-    }
-  };
 
   return (
     <section className="relative min-h-[85vh] lg:min-h-[720px] flex items-center pt-24 pb-16 md:pt-32 md:pb-20 overflow-hidden">
@@ -41,12 +27,9 @@ export const HeroSection: React.FC = () => {
                 {profileData.name}
               </h1>
               <p className="text-lg sm:text-xl text-content-secondary font-medium tracking-tight">
-                {profileData.academicDirection} &bull;{' '}
+                Student Developer &bull;{' '}
                 <span className="text-content-primary">
                   {profileData.university}
-                </span>{' '}
-                <span className="text-accent text-sm font-normal block sm:inline mt-1 sm:mt-0">
-                  (in collaboration with {profileData.collaborator})
                 </span>
               </p>
             </div>
@@ -85,30 +68,6 @@ export const HeroSection: React.FC = () => {
               </Button>
             </div>
 
-            {/* Social Channels Strip */}
-            <div className="pt-4 border-t border-content-border/60">
-              <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-mono text-content-muted">
-                <span className="uppercase tracking-wider text-content-secondary flex items-center gap-1.5">
-                  <Compass className="w-3.5 h-3.5 text-accent" />
-                  Connect:
-                </span>
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.platform}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-card hover:bg-surface-hover border border-content-border hover:border-accent/40 text-content-secondary hover:text-content-primary transition-all duration-150"
-                      aria-label={`Visit ${social.platform} profile`}
-                    >
-                      {getIcon(social.platform)}
-                      <span>{social.platform}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Graphical Geometric Monogram Card Column */}

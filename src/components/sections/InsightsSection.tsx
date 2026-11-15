@@ -27,7 +27,7 @@ export const InsightsSection: React.FC = () => {
         <SectionHeading
           eyebrow="06 // Reflections & Analysis"
           title="Development Journal"
-          subtitle="Written reflections on technology decisions, business analysis, and lessons learned through hands-on project work."
+          subtitle="Written reflections on technology decisions, programming challenges, and lessons learned through hands-on project work."
         />
 
         <div className="space-y-6">

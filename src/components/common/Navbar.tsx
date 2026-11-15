@@ -78,7 +78,7 @@ export const Navbar: React.FC = () => {
                 Asliddin Choriyev
               </span>
               <span className="text-[11px] font-mono text-content-muted uppercase tracking-wider">
-                IT for Business
+                Student Developer
               </span>
             </div>
           </a>

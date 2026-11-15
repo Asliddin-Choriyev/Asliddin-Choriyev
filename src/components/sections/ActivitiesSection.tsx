@@ -41,7 +41,7 @@ export const ActivitiesSection: React.FC = () => {
             <Trophy className="w-4 h-4" />
             Competitions & Extracurricular Activities
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {activitiesData.map((activity) => (
               <Card key={activity.id} hoverEffect className="p-6 flex flex-col justify-between">
                 <div className="space-y-3">
@@ -104,7 +104,7 @@ export const ActivitiesSection: React.FC = () => {
             <Award className="w-4 h-4" />
             Certifications & Verified Qualifications
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {certificatesData.map((cert) => (
               <Card key={cert.id} hoverEffect className="p-6">
                 <div className="flex items-center justify-between mb-3">

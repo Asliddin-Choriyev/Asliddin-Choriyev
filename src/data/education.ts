@@ -6,7 +6,7 @@ export const educationData: EducationInfo = {
   qualification: 'Foundation Digital Technologies → Progression to IT for Business',
   academicDirection: 'IT for Business',
   period: '2024 — Present (First Year)',
-  location: 'Tashkent, Uzbekistan',
+  location: 'Uzbekistan',
   studyFormat: 'Full-time',
   languageOfInstruction: 'English',
   overview:

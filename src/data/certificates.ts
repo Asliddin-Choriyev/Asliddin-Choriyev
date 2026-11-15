@@ -19,13 +19,5 @@ export const certificatesData: CertificateItem[] = [
       'Advanced from the 1/8-final stage to the quarter-final, successfully solving algorithmic and logical programming challenges as part of a team.',
     verified: true,
   },
-  {
-    id: 'cert-python-foundations',
-    title: 'Python Programming Foundations & Automation',
-    issuer: 'Independent Technical Coursework & Project Practice',
-    date: '2024',
-    description:
-      'Practical programming: control flow, procedural logic, local AI model integration, and desktop automation scripting.',
-    verified: true,
-  },
+
 ];

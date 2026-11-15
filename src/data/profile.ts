@@ -11,14 +11,13 @@ export const profileData: ProfileData = {
   headline: 'Building at the Intersection of Technology & Innovation.',
   alternativeHeadline: 'Learning. Building. Experimenting.',
   shortDescription:
-    'A university student at UDEA in collaboration with Coventry University, exploring artificial intelligence, programming, software development, and digital innovation.',
+    'Exploring artificial intelligence, programming, software development, and digital innovation. I enjoy experimenting with new technologies and turning ideas into practical solutions.',
   personalPhilosophy:
     'I believe the best way to learn technology is to build with it. I enjoy experimenting, solving problems, exploring new possibilities, and continuously developing through practical experience.',
   location: 'Uzbekistan',
   studyFormat: 'Full-time',
   languageOfInstruction: 'English',
   narrativeBio: [
-    'I am a university student at the University of Digital Economics and Agrotechnologies (UDEA), studying through a programme delivered in collaboration with Coventry University.',
     'I am interested in technology, programming, artificial intelligence, software development, and innovation. I enjoy experimenting with new technologies, developing personal projects, exploring AI capabilities, and turning ideas into practical digital solutions.',
     'My experience includes working with Python, exploring C++, experimenting with locally hosted AI models, and developing personal software projects.',
     'Beyond technology, I actively value teamwork, volunteering, student engagement, and participating in university initiatives. I believe in learning through practice, building real projects, sharing knowledge, and continuously improving my abilities.',
