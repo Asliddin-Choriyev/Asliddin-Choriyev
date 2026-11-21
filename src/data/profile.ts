@@ -2,7 +2,7 @@ import { ProfileData } from '../types';
 
 export const profileData: ProfileData = {
   name: 'Asliddin Choriyev',
-  role: 'University Student',
+  role: 'IT Specialist',
   academicStatus: 'First Year Student',
   university: 'University of Digital Economics and Agrotechnologies (UDEA)',
   collaborator: 'Coventry University, United Kingdom',

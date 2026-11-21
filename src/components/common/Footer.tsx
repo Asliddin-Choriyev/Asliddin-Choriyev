@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-sm text-content-secondary max-w-md leading-relaxed">
-              Student developer building at the intersection of technology, software development, and innovation.
+              IT Specialist building at the intersection of technology, software development, and innovation.
             </p>
           </div>
 

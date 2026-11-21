@@ -27,7 +27,7 @@ export const HeroSection: React.FC = () => {
                 {profileData.name}
               </h1>
               <p className="text-lg sm:text-xl text-content-secondary font-medium tracking-tight">
-                Student Developer &bull;{' '}
+                IT Specialist &bull;{' '}
                 <span className="text-content-primary">
                   {profileData.university}
                 </span>
@@ -82,7 +82,7 @@ export const HeroSection: React.FC = () => {
                 </div>
                 <span className="font-mono text-[11px] text-content-muted uppercase tracking-widest flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3 text-accent" />
-                  STUDENT &bull; BUILDER
+                  IT SPECIALIST &bull; BUILDER
                 </span>
               </div>
 
