@@ -31,18 +31,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
     <Card
       hoverEffect
       onClick={() => onOpenCaseStudy(project.slug)}
-      className="p-7 sm:p-8 flex flex-col justify-between group"
+      className="p-6 sm:p-7 flex flex-col justify-between group"
     >
       <div className="space-y-5">
         {/* Minimal Editorial Eyebrow */}
-        <div className="flex items-center justify-between gap-3 font-mono text-[11px]">
-          <div className="flex items-center gap-2 text-content-muted">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-[10.5px]">
+          <div className="inline-flex items-center gap-1.5 text-content-muted whitespace-nowrap">
             <span>{formattedIndex}</span>
             <span className="text-white/15" aria-hidden="true">/</span>
             <span className="text-content-secondary">{project.primaryCategory}</span>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 text-content-muted shrink-0">
+          <div className="inline-flex items-center gap-1.5 text-content-muted whitespace-nowrap">
             <span className={`w-1.5 h-1.5 rounded-full ${getStatusDotColor(project.status)}`} aria-hidden="true" />
             <span>{project.status}</span>
           </div>

@@ -20,7 +20,7 @@ export const ProjectFilter: React.FC<ProjectFilterProps> = ({
 }) => {
   return (
     <div
-      className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-white/[0.025] border border-content-border mb-10"
+      className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-white/[0.025] border border-content-border"
       role="tablist"
       aria-label="Filter projects by category"
     >

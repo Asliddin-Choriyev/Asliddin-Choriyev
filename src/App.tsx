@@ -20,7 +20,7 @@ const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-canvas text-content-primary flex flex-col selection:bg-white/20 selection:text-white">
+    <div className="studio-rails min-h-screen bg-canvas text-content-primary flex flex-col selection:bg-white/20 selection:text-white">
       <Navbar />
 
       <main id="main-content" className="flex-grow">

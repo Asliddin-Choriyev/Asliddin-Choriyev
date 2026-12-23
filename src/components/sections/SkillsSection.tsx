@@ -5,7 +5,7 @@ import { skillsData } from '../../data/skills';
 export const SkillsSection: React.FC = () => {
   return (
     <section id="skills" className="py-16 md:py-24 border-t border-content-border">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="studio-container">
         <SectionHeading
           index="02"
           eyebrow="Capabilities"

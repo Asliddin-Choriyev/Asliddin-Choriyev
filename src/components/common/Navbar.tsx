@@ -90,7 +90,7 @@ export const Navbar: React.FC = () => {
         Skip to content
       </a>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="studio-container">
         <div className="flex items-center justify-between">
           {/* Minimal Brand Identity */}
           <a

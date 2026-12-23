@@ -19,34 +19,40 @@ export const ProjectsSection: React.FC = () => {
     return allProjects.filter((p) => p.primaryCategory === selectedCategory);
   }, [allProjects, selectedCategory]);
 
+  const gridLayoutClass =
+    filteredProjects.length === 1
+      ? 'grid grid-cols-1 max-w-2xl'
+      : filteredProjects.length === 2
+        ? 'grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch'
+        : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6 items-stretch';
+
   return (
     <section id="projects" className="py-16 md:py-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          index="01"
-          eyebrow="Selected Work"
-          title="Independent projects &"
-          serifAccent="working systems."
-          subtitle="Cross-platform React Native mobile apps, asynchronous Python Telegram bots, FastAPI analytical tools, and React web builds."
-        />
-
-        {categories.length > 1 && (
-          <ProjectFilter
-            categories={categories}
-            selectedCategory={selectedCategory}
-            onSelectCategory={setSelectedCategory}
-            totalProjects={allProjects.length}
+      <div className="studio-container">
+        <div className="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-6 mb-10 md:mb-12">
+          <SectionHeading
+            index="01"
+            eyebrow="Selected Work"
+            title="Independent projects &"
+            serifAccent="working systems."
+            subtitle="Cross-platform React Native mobile apps, asynchronous Python Telegram bots, FastAPI analytical tools, and React web builds."
+            className="!mb-0"
           />
-        )}
+
+          {categories.length > 1 && (
+            <div className="shrink-0">
+              <ProjectFilter
+                categories={categories}
+                selectedCategory={selectedCategory}
+                onSelectCategory={setSelectedCategory}
+                totalProjects={allProjects.length}
+              />
+            </div>
+          )}
+        </div>
 
         {filteredProjects.length > 0 ? (
-          <div
-            className={
-              filteredProjects.length === 1
-                ? 'grid grid-cols-1 max-w-3xl'
-                : 'grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch'
-            }
-          >
+          <div className={gridLayoutClass}>
             {filteredProjects.map((project, idx) => (
               <ProjectCard
                 key={project.id}

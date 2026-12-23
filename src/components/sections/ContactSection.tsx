@@ -20,7 +20,7 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section id="contact" className="py-16 md:py-24 border-t border-content-border">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="studio-container">
         <div className="rounded-3xl specular-surface p-7 sm:p-10 md:p-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Callout */}

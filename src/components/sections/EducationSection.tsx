@@ -4,7 +4,7 @@ import { educationData } from '../../data/education';
 export const EducationSection: React.FC = () => {
   return (
     <section id="education" className="py-16 md:py-20 border-t border-content-border">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="studio-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-4 space-y-3">
             <div className="inline-flex items-center gap-2.5 font-mono text-[11px] text-content-muted tracking-[0.14em] uppercase">

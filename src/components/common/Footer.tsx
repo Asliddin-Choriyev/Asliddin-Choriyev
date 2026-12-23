@@ -3,7 +3,7 @@ import React from 'react';
 export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-content-border py-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-content-muted">
+      <div className="studio-container flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-content-muted">
         <div className="flex items-center gap-2.5">
           <div className="w-6 h-6 rounded-full bg-surface-card border border-white/10 overflow-hidden shrink-0">
             <img

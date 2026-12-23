@@ -60,15 +60,73 @@
   }
 }
 
+/* Widescreen studio container */
+.studio-container {
+  width: 100%;
+  max-width: 1520px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .studio-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .studio-container {
+    padding-left: 3.25rem;
+    padding-right: 3.25rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .studio-container {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* Subtle vertical structural rails on ultra-wide viewports */
+.studio-rails {
+  position: relative;
+}
+
+@media (min-width: 1560px) {
+  .studio-rails::before,
+  .studio-rails::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: rgba(255, 255, 255, 0.045);
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .studio-rails::before {
+    left: max(1.5rem, calc((100vw - 1520px) / 2));
+  }
+
+  .studio-rails::after {
+    right: max(1.5rem, calc((100vw - 1520px) / 2));
+  }
+}
+
 /* Architectural grid & top light wash */
 .architectural-backdrop {
   background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.055), transparent 70%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 100% 100%, 56px 56px, 56px 56px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+    radial-gradient(ellipse 85% 50% at 50% -10%, rgba(255, 255, 255, 0.06), transparent 72%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 58%, transparent 100%);
 }
 
 /* Subtle specular top edge on crafted surfaces */
