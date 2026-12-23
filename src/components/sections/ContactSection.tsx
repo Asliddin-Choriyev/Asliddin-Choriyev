@@ -21,20 +21,24 @@ export const ContactSection: React.FC = () => {
   return (
     <section id="contact" className="py-16 md:py-24 border-t border-content-border">
       <div className="studio-container">
-        <div className="rounded-3xl specular-surface p-7 sm:p-10 md:p-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="rounded-3xl specular-surface brand-top-beam relative overflow-hidden p-7 sm:p-10 md:p-14">
+          <div
+            className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brandCobalt/15 blur-3xl"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Callout */}
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2.5 font-mono text-[11px] text-content-muted tracking-[0.14em] uppercase">
-                <span className="text-content-secondary">06</span>
-                <span className="w-3 h-px bg-white/15" aria-hidden="true" />
-                <span>Contact</span>
+                <span className="text-brandCyan font-medium">06</span>
+                <span className="w-3.5 h-px bg-brandCyan/35" aria-hidden="true" />
+                <span className="text-content-secondary">Contact</span>
               </div>
 
               <div className="space-y-3">
                 <h2 className="text-3xl sm:text-4xl md:text-[2.65rem] font-semibold tracking-[-0.035em] text-content-primary leading-[1.1]">
                   Let&rsquo;s build something{' '}
-                  <span className="font-serif italic font-normal text-content-secondary text-[1.1em]">
+                  <span className="font-serif italic font-normal brand-serif-accent text-[1.1em]">
                     practical.
                   </span>
                 </h2>
@@ -46,7 +50,7 @@ export const ContactSection: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={`mailto:${email}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-content-primary text-canvas font-medium text-sm hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full brand-cta font-medium text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/60"
                 >
                   <span>Send an email</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -55,7 +59,7 @@ export const ContactSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-content-primary font-mono text-xs border border-white/[0.1] hover:border-white/20 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0E1729] hover:bg-brandCobalt/16 text-content-primary font-mono text-xs border border-brandCyan/22 hover:border-brandCyan/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/50"
                 >
                   {copied ? (
                     <>
@@ -65,7 +69,7 @@ export const ContactSection: React.FC = () => {
                   ) : (
                     <>
                       <span className="text-content-secondary break-all">{email}</span>
-                      <Copy className="w-3.5 h-3.5 text-content-muted shrink-0" aria-hidden="true" />
+                      <Copy className="w-3.5 h-3.5 text-brandCyan/75 shrink-0" aria-hidden="true" />
                     </>
                   )}
                 </button>
@@ -74,7 +78,7 @@ export const ContactSection: React.FC = () => {
 
             {/* Right Profiles Ledger */}
             <div className="lg:col-span-5 w-full lg:pt-6">
-              <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-content-muted mb-3">
+              <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brandCyan/85 mb-3">
                 Profiles &amp; Channels
               </span>
               <div className="divide-y divide-content-border border-y border-content-border">
@@ -87,7 +91,7 @@ export const ContactSection: React.FC = () => {
                     className="py-4 flex items-center justify-between gap-4 group focus:outline-none"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-9 h-9 rounded-full bg-white/[0.04] border border-white/[0.09] group-hover:border-white/25 flex items-center justify-center text-content-secondary group-hover:text-content-primary transition-colors shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-[#0E1729] border border-brandCyan/20 group-hover:border-brandCyan/55 group-hover:bg-brandCobalt/20 flex items-center justify-center text-content-secondary group-hover:text-brandCyan transition-all shrink-0">
                         {link.platform === 'GitHub' ? (
                           <GitHubIcon className="w-4 h-4" />
                         ) : (
@@ -95,7 +99,7 @@ export const ContactSection: React.FC = () => {
                         )}
                       </div>
                       <div className="min-w-0">
-                        <span className="block text-sm font-medium text-content-primary group-hover:text-white transition-colors">
+                        <span className="block text-sm font-medium text-content-primary group-hover:text-brandIce transition-colors">
                           {link.label}
                         </span>
                         <span className="block font-mono text-xs text-content-muted truncate">
@@ -105,7 +109,7 @@ export const ContactSection: React.FC = () => {
                     </div>
 
                     <ArrowUpRight
-                      className="w-4 h-4 text-content-muted group-hover:text-content-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
+                      className="w-4 h-4 text-content-muted group-hover:text-brandCyan transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
                       aria-hidden="true"
                     />
                   </a>

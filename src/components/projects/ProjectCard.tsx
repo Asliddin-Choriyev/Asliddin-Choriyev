@@ -37,8 +37,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
         {/* Minimal Editorial Eyebrow */}
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-[10.5px]">
           <div className="inline-flex items-center gap-1.5 text-content-muted whitespace-nowrap">
-            <span>{formattedIndex}</span>
-            <span className="text-white/15" aria-hidden="true">/</span>
+            <span className="text-brandCyan/90">{formattedIndex}</span>
+            <span className="text-brandCyan/25" aria-hidden="true">/</span>
             <span className="text-content-secondary">{project.primaryCategory}</span>
           </div>
 
@@ -59,10 +59,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
               }}
               className="text-left w-full flex items-start justify-between gap-3 focus:outline-none focus-visible:underline"
             >
-              <span className="group-hover:text-white transition-colors">{project.title}</span>
-              <span className="w-7 h-7 rounded-full border border-white/[0.08] group-hover:border-white/25 group-hover:bg-white/[0.06] flex items-center justify-center shrink-0 mt-0.5 transition-all">
+              <span className="group-hover:text-brandIce transition-colors">{project.title}</span>
+              <span className="w-7 h-7 rounded-full border border-brandCyan/18 group-hover:border-brandCyan/55 group-hover:bg-brandCobalt/20 flex items-center justify-center shrink-0 mt-0.5 transition-all">
                 <ArrowUpRight
-                  className="w-3.5 h-3.5 text-content-muted group-hover:text-content-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="w-3.5 h-3.5 text-content-muted group-hover:text-brandCyan transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </span>
@@ -82,7 +82,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
                 key={cap}
                 className="flex items-start gap-2.5 text-xs text-content-secondary/90 leading-relaxed"
               >
-                <span className="font-mono text-content-muted select-none" aria-hidden="true">&mdash;</span>
+                <span className="font-mono text-brandCyan/60 select-none" aria-hidden="true">&mdash;</span>
                 <span>{cap}</span>
               </li>
             ))}
@@ -102,20 +102,27 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             {project.evidenceAndLinks && project.evidenceAndLinks.length > 0 ? (
-              project.evidenceAndLinks.map((link) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] hover:border-white/20 text-[11px] font-mono text-content-primary transition-colors"
-                >
-                  {link.type === 'github' && <GitHubIcon className="w-3 h-3" />}
-                  <span>{link.type === 'github' ? 'GitHub' : link.label}</span>
-                  <ArrowUpRight className="w-3 h-3 text-content-muted" aria-hidden="true" />
-                </a>
-              ))
+              project.evidenceAndLinks.map((link) => {
+                const isDemo = link.type === 'demo';
+                return (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono transition-all ${
+                      isDemo
+                        ? 'bg-brandCobalt/22 hover:bg-brandCobalt/35 border border-brandCyan/35 hover:border-brandCyan/65 text-brandIce'
+                        : 'bg-[#0E172A] hover:bg-brandCobalt/18 border border-brandCyan/16 hover:border-brandCyan/40 text-content-primary'
+                    }`}
+                  >
+                    {link.type === 'github' && <GitHubIcon className="w-3 h-3" />}
+                    <span>{link.type === 'github' ? 'GitHub' : link.label}</span>
+                    <ArrowUpRight className="w-3 h-3 text-brandCyan/70" aria-hidden="true" />
+                  </a>
+                );
+              })
             ) : (
               <span className="font-mono text-[11px] text-content-muted">
                 Local / Unpublished codebase
@@ -129,7 +136,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpen
               e.stopPropagation();
               onOpenCaseStudy(project.slug);
             }}
-            className="inline-flex items-center gap-1 text-xs font-medium text-content-secondary group-hover:text-content-primary transition-colors focus:outline-none focus-visible:underline ml-auto"
+            className="inline-flex items-center gap-1 text-xs font-medium text-content-secondary group-hover:text-brandCyan transition-colors focus:outline-none focus-visible:underline ml-auto"
           >
             <span>Case study</span>
             <span className="font-mono transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>

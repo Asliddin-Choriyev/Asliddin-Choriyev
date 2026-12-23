@@ -22,7 +22,7 @@ export const SkillsSection: React.FC = () => {
             >
               {/* Left Domain Column */}
               <div className="lg:col-span-4 space-y-2">
-                <span className="font-mono text-[11px] text-content-muted tracking-wider">
+                <span className="font-mono text-[11px] text-brandCyan tracking-wider">
                   0{groupIdx + 1}
                 </span>
                 <h3 className="text-lg font-semibold tracking-[-0.02em] text-content-primary">
@@ -44,7 +44,7 @@ export const SkillsSection: React.FC = () => {
                             {skill.name}
                           </h4>
                           {skill.level === 'Foundational' && (
-                            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full border border-white/10 text-content-muted shrink-0">
+                            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-brandCobalt/15 border border-brandCyan/25 text-brandIce/85 shrink-0">
                               Foundational
                             </span>
                           )}

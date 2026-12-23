@@ -1,24 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #09090B;
-  --color-surface-subtle: #0D0D10;
-  --color-surface: #111115;
-  --color-surface-card: #131318;
-  --color-surface-hover: #18181E;
-  --color-surface-elevated: #1E1E26;
+  /* Extracted directly from the AÇ logotip:
+     - Background obsidian: #08090D
+     - Monogram midnight navy: #030E32 -> elevated dark navy surfaces
+     - Royal cobalt aura: #0062DC / #1877F2
+     - Arctic cyan 3D bevel: #00E8FC
+     - Core ice-white rim: #F4F8FF */
+  --color-canvas: #08090D;
+  --color-surface-subtle: #0A0F1A;
+  --color-surface: #0C1322;
+  --color-surface-card: #0E1627;
+  --color-surface-hover: #131F36;
+  --color-surface-elevated: #172642;
 
-  --color-accent: #FAFAFA;
-  --color-accent-hover: #E4E4E7;
-  --color-cyanAccent: #67E8F9;
+  --color-brandCobalt: #0062DC;
+  --color-brandBlue: #1E7BFF;
+  --color-brandCyan: #00E8FC;
+  --color-brandIce: #E0F9FF;
+
+  --color-accent: #0062DC;
+  --color-accent-hover: #1877F2;
+  --color-cyanAccent: #00E8FC;
   --color-emeraldAccent: #34D399;
   --color-amberAccent: #FBBF24;
 
-  --color-content-primary: #FAFAFA;
-  --color-content-secondary: #A1A1AA;
-  --color-content-muted: #63636E;
-  --color-content-border: rgba(255, 255, 255, 0.075);
-  --color-content-borderStrong: rgba(255, 255, 255, 0.16);
+  --color-content-primary: #F4F8FF;
+  --color-content-secondary: #9BB0C9;
+  --color-content-muted: #5D7290;
+  --color-content-border: rgba(56, 189, 248, 0.14);
+  --color-content-borderStrong: rgba(0, 232, 252, 0.32);
 
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -29,16 +40,21 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
-    background-color: #09090B;
-    color: #FAFAFA;
+    background-color: #08090D;
+    color: #F4F8FF;
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
-    background-color: #09090B;
-    color: #FAFAFA;
+    background-color: #08090D;
+    color: #F4F8FF;
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(0, 114, 245, 0.38);
+    color: #FFFFFF;
   }
 
   ::-webkit-scrollbar {
@@ -47,16 +63,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #09090B;
+    background: #08090D;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #22222A;
+    background: #152238;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #343440;
+    background: #1F3457;
   }
 }
 
@@ -91,7 +107,7 @@
   }
 }
 
-/* Subtle vertical structural rails on ultra-wide viewports */
+/* Subtle cobalt-cyan vertical structural rails on ultra-wide viewports */
 .studio-rails {
   position: relative;
 }
@@ -104,7 +120,12 @@
     top: 0;
     bottom: 0;
     width: 1px;
-    background-color: rgba(255, 255, 255, 0.045);
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 232, 252, 0.14) 0%,
+      rgba(0, 98, 220, 0.08) 45%,
+      rgba(0, 98, 220, 0.04) 100%
+    );
     pointer-events: none;
     z-index: 30;
   }
@@ -118,40 +139,101 @@
   }
 }
 
-/* Architectural grid & top light wash */
+/* Architectural grid & dual logo cobalt + arctic cyan top light wash */
 .architectural-backdrop {
   background-image:
-    radial-gradient(ellipse 85% 50% at 50% -10%, rgba(255, 255, 255, 0.06), transparent 72%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.026) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
-  background-size: 100% 100%, 64px 64px, 64px 64px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 58%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 58%, transparent 100%);
+    radial-gradient(ellipse 72% 52% at 26% -8%, rgba(0, 98, 220, 0.25), transparent 70%),
+    radial-gradient(ellipse 52% 42% at 74% -4%, rgba(0, 232, 252, 0.12), transparent 68%),
+    linear-gradient(to right, rgba(0, 195, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 195, 255, 0.038) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.62) 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.62) 60%, transparent 100%);
 }
 
-/* Subtle specular top edge on crafted surfaces */
+/* Logo-derived primary cobalt pill with arctic-cyan 3D top bevel */
+.brand-cta {
+  background: linear-gradient(180deg, #0E76F6 0%, #0057C8 100%);
+  color: #F8FCFF;
+  border: 1px solid rgba(0, 232, 252, 0.44);
+  box-shadow:
+    inset 0 1px 0 0 rgba(196, 250, 255, 0.48),
+    0 8px 22px -6px rgba(0, 98, 220, 0.58);
+  transition:
+    background 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.15s ease;
+}
+
+.brand-cta:hover {
+  background: linear-gradient(180deg, #1E85FF 0%, #0064E2 100%);
+  border-color: rgba(0, 232, 252, 0.78);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 0 rgba(224, 253, 255, 0.65),
+    0 10px 28px -5px rgba(0, 132, 255, 0.68);
+}
+
+/* Luminous ice-to-cyan-to-cobalt editorial serif accent */
+.brand-serif-accent {
+  background: linear-gradient(135deg, #F0FCFF 0%, #72F0FF 48%, #479FFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+
+/* Razor-thin top cyan-cobalt beam for hero & feature surfaces */
+.brand-top-beam {
+  position: relative;
+}
+
+.brand-top-beam::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 98, 220, 0.55) 22%,
+    rgba(0, 232, 252, 0.9) 50%,
+    rgba(0, 98, 220, 0.55) 78%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Midnight navy crafted surfaces with cyan specular top edge */
 .specular-surface {
-  background-color: #121216;
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 12px 32px -16px rgba(0, 0, 0, 0.65);
+  background: linear-gradient(180deg, #0D1526 0%, #0A101D 100%);
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(0, 232, 252, 0.09),
+    0 14px 34px -16px rgba(0, 8, 24, 0.85);
 }
 
 .specular-surface-interactive {
-  background-color: #121216;
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, #0D1526 0%, #0A101D 100%);
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  box-shadow: inset 0 1px 0 0 rgba(0, 232, 252, 0.08);
   transition:
-    background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .specular-surface-interactive:hover {
-  background-color: #16161C;
-  border-color: rgba(255, 255, 255, 0.17);
+  background: linear-gradient(180deg, #111D34 0%, #0C1425 100%);
+  border-color: rgba(0, 232, 252, 0.36);
   transform: translateY(-2px);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09), 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+  box-shadow:
+    inset 0 1px 0 0 rgba(0, 232, 252, 0.22),
+    0 20px 42px -18px rgba(0, 98, 220, 0.34);
 }
 
 @keyframes heroReveal {

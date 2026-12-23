@@ -27,13 +27,13 @@ export const Badge: React.FC<BadgeProps> = ({
   const fontStyle = isMono ? 'font-mono' : 'font-sans';
 
   const variantStyles = {
-    default: 'bg-white/[0.04] text-content-secondary border border-white/[0.08]',
-    accent: 'bg-white/[0.08] text-content-primary border border-white/[0.14]',
-    cyan: 'bg-white/[0.04] text-content-secondary border border-white/[0.08]',
-    amber: 'bg-amberAccent/[0.06] text-amberAccent/90 border border-amberAccent/20',
-    emerald: 'bg-emeraldAccent/[0.06] text-emeraldAccent border border-emeraldAccent/20',
-    outline: 'bg-transparent text-content-muted border border-white/[0.09]',
-    neutral: 'bg-surface-card text-content-secondary border border-white/[0.08]',
+    default: 'bg-[#0E1627] text-content-secondary border border-brandCyan/15',
+    accent: 'bg-brandCobalt/20 text-brandIce border border-brandCyan/35',
+    cyan: 'bg-brandCyan/10 text-brandCyan border border-brandCyan/25',
+    amber: 'bg-amberAccent/[0.08] text-amberAccent border border-amberAccent/25',
+    emerald: 'bg-emeraldAccent/[0.08] text-emeraldAccent border border-emeraldAccent/25',
+    outline: 'bg-transparent text-content-muted border border-brandCyan/15',
+    neutral: 'bg-surface-card text-content-secondary border border-brandCyan/12',
   };
 
   const dotColors = {

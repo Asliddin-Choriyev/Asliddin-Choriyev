@@ -8,13 +8,13 @@ export const EducationSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-4 space-y-3">
             <div className="inline-flex items-center gap-2.5 font-mono text-[11px] text-content-muted tracking-[0.14em] uppercase">
-              <span className="text-content-secondary">04</span>
-              <span className="w-3 h-px bg-white/15" aria-hidden="true" />
-              <span>Education</span>
+              <span className="text-brandCyan font-medium">04</span>
+              <span className="w-3.5 h-px bg-brandCyan/35" aria-hidden="true" />
+              <span className="text-content-secondary">Education</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-content-primary leading-[1.15]">
               Academic{' '}
-              <span className="font-serif italic font-normal text-content-secondary text-[1.12em]">
+              <span className="font-serif italic font-normal brand-serif-accent text-[1.12em]">
                 foundation.
               </span>
             </h2>
@@ -24,7 +24,7 @@ export const EducationSection: React.FC = () => {
             <div className="rounded-2xl specular-surface p-6 sm:p-8 space-y-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1.5">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-content-muted">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-brandCyan/85">
                     {educationData.programme}
                   </span>
                   <h3 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-content-primary">
@@ -35,7 +35,7 @@ export const EducationSection: React.FC = () => {
                   </p>
                 </div>
 
-                <span className="font-mono text-xs px-3 py-1 rounded-full bg-white/[0.04] border border-content-border text-content-secondary">
+                <span className="font-mono text-xs px-3 py-1 rounded-full bg-brandCobalt/15 border border-brandCyan/25 text-brandIce/90">
                   {educationData.location}
                 </span>
               </div>

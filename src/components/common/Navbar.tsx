@@ -85,7 +85,7 @@ export const Navbar: React.FC = () => {
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-content-primary focus:text-canvas focus:text-xs focus:font-mono focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-brandCobalt focus:text-white focus:text-xs focus:font-mono focus:font-medium"
       >
         Skip to content
       </a>
@@ -95,17 +95,17 @@ export const Navbar: React.FC = () => {
           {/* Minimal Brand Identity */}
           <a
             href="#"
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-full pr-2"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/60 rounded-full pr-2"
             aria-label="Asliddin Choriyev - Back to top"
           >
-            <div className="w-8 h-8 rounded-full bg-surface-card border border-white/[0.12] group-hover:border-white/30 flex items-center justify-center overflow-hidden transition-colors shrink-0">
+            <div className="w-8 h-8 rounded-full bg-canvas border border-brandCyan/35 group-hover:border-brandCyan/75 shadow-[0_0_14px_-3px_rgba(0,140,255,0.5)] flex items-center justify-center overflow-hidden transition-all shrink-0">
               <img
                 src="./images/circleLogo.png"
                 alt="Asliddin Choriyev logo"
                 className="w-full h-full object-cover"
               />
             </div>
-            <span className="text-[13.5px] font-medium tracking-[-0.015em] text-content-primary">
+            <span className="text-[13.5px] font-medium tracking-[-0.015em] text-content-primary group-hover:text-brandIce transition-colors">
               Asliddin Choriyev
             </span>
           </a>
@@ -118,10 +118,10 @@ export const Navbar: React.FC = () => {
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`text-[13px] px-3 py-1.5 rounded-full transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+                  className={`text-[13px] px-3 py-1.5 rounded-full transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/50 ${
                     isActive
-                      ? 'text-content-primary bg-white/[0.08] font-medium'
-                      : 'text-content-secondary hover:text-content-primary'
+                      ? 'text-brandIce bg-brandCobalt/22 border border-brandCyan/30 font-medium shadow-[inset_0_1px_0_rgba(0,232,252,0.2)]'
+                      : 'text-content-secondary hover:text-content-primary hover:bg-brandCobalt/10 border border-transparent'
                   }`}
                 >
                   {item.label}
@@ -134,7 +134,7 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-medium px-3.5 py-1.5 rounded-full bg-content-primary text-canvas hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-medium px-3.5 py-1.5 rounded-full brand-cta focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/60"
             >
               <span>Get in touch</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -143,7 +143,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-full bg-white/[0.05] border border-white/[0.1] text-content-secondary hover:text-content-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              className="md:hidden p-2 rounded-full bg-[#0E1627] border border-brandCyan/25 text-content-secondary hover:text-brandCyan focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/50"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
@@ -158,7 +158,7 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <div
           id="mobile-navigation"
-          className="md:hidden bg-[#0E0E12] border-b border-content-border px-6 py-5 drawer-enter"
+          className="md:hidden bg-[#0A101D] border-b border-content-border px-6 py-5 drawer-enter"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {navItems.map((item) => {
@@ -170,12 +170,12 @@ export const Navbar: React.FC = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`text-sm py-2.5 px-3 rounded-xl transition-colors flex items-center justify-between ${
                     isActive
-                      ? 'bg-white/[0.08] text-content-primary font-medium'
-                      : 'text-content-secondary hover:text-content-primary hover:bg-white/[0.04]'
+                      ? 'bg-brandCobalt/20 border border-brandCyan/25 text-brandIce font-medium'
+                      : 'text-content-secondary hover:text-content-primary hover:bg-brandCobalt/10'
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-xs text-content-muted" aria-hidden="true">&rarr;</span>
+                  <span className="font-mono text-xs text-brandCyan/70" aria-hidden="true">&rarr;</span>
                 </a>
               );
             })}

@@ -23,7 +23,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center font-medium transition-all duration-200 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-50 disabled:pointer-events-none select-none';
+    'inline-flex items-center justify-center font-medium transition-all duration-200 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-50 disabled:pointer-events-none select-none';
 
   const sizeStyles = {
     sm: 'text-xs px-3.5 py-1.5 gap-1.5 font-mono',
@@ -33,12 +33,12 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantStyles = {
     primary:
-      'bg-content-primary text-canvas font-medium hover:bg-white shadow-[0_1px_2px_rgba(0,0,0,0.4)] active:scale-[0.985]',
+      'brand-cta font-medium active:scale-[0.985]',
     secondary:
-      'bg-white/[0.04] hover:bg-white/[0.08] text-content-primary border border-white/[0.1] hover:border-white/[0.2] active:scale-[0.985]',
+      'bg-[#0E1627]/90 hover:bg-[#132038] text-content-primary border border-brandCyan/20 hover:border-brandCyan/45 active:scale-[0.985]',
     outline:
-      'bg-transparent text-content-primary border border-white/[0.12] hover:border-white/[0.28] active:scale-[0.985]',
-    ghost: 'bg-transparent text-content-secondary hover:text-content-primary hover:bg-white/[0.05]',
+      'bg-transparent text-content-primary border border-brandCyan/22 hover:border-brandCyan/50 hover:bg-brandCobalt/12 active:scale-[0.985]',
+    ghost: 'bg-transparent text-content-secondary hover:text-content-primary hover:bg-brandCobalt/15',
   };
 
   const combinedClasses = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;

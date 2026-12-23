@@ -29,15 +29,15 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
             isCentered ? 'justify-center' : ''
           }`}
         >
-          {index && <span className="text-content-secondary">{index}</span>}
-          {index && eyebrow && <span className="w-3 h-px bg-white/15" aria-hidden="true" />}
-          {eyebrow && <span>{eyebrow}</span>}
+          {index && <span className="text-brandCyan font-medium">{index}</span>}
+          {index && eyebrow && <span className="w-3.5 h-px bg-brandCyan/35" aria-hidden="true" />}
+          {eyebrow && <span className="text-content-secondary">{eyebrow}</span>}
         </div>
       )}
       <h2 className="text-2xl sm:text-3xl md:text-[2.15rem] font-semibold tracking-[-0.03em] text-content-primary leading-[1.15]">
         {title}{' '}
         {serifAccent && (
-          <span className="font-serif italic font-normal text-content-secondary tracking-normal text-[1.12em]">
+          <span className="font-serif italic font-normal brand-serif-accent tracking-normal text-[1.12em]">
             {serifAccent}
           </span>
         )}

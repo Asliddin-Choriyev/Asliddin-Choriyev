@@ -18,16 +18,16 @@ export const HeroSection: React.FC = () => {
           {/* Left Narrative Column */}
           <div className="lg:col-span-7 space-y-7">
             <div className="hero-reveal inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-content-secondary">
-              <span className="w-1.5 h-1.5 rounded-full bg-emeraldAccent" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rounded-full bg-brandCyan shadow-[0_0_10px_rgba(0,232,252,0.8)]" aria-hidden="true" />
               <span>{profileData.location}</span>
-              <span className="text-white/20" aria-hidden="true">/</span>
-              <span>{profileData.role}</span>
+              <span className="text-brandCyan/35" aria-hidden="true">/</span>
+              <span className="text-brandIce/90">{profileData.role}</span>
             </div>
 
             <div className="hero-reveal-delay-1 space-y-4">
               <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4.15rem] font-semibold tracking-[-0.04em] text-content-primary leading-[1.05]">
                 Building mobile apps, Python bots, and{' '}
-                <span className="font-serif italic font-normal text-content-secondary tracking-[-0.01em]">
+                <span className="font-serif italic font-normal brand-serif-accent tracking-[-0.01em]">
                   crafted web interfaces.
                 </span>
               </h1>
@@ -57,29 +57,29 @@ export const HeroSection: React.FC = () => {
                 Get in Touch
               </Button>
 
-              <div className="hidden sm:block w-px h-5 bg-white/10 mx-1" aria-hidden="true" />
+              <div className="hidden sm:block w-px h-5 bg-brandCyan/20 mx-1" aria-hidden="true" />
 
               <div className="flex items-center gap-1.5">
                 <a
                   href="https://github.com/Asliddin-Choriyev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono text-content-secondary hover:text-content-primary hover:bg-white/[0.05] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono text-content-secondary hover:text-brandIce hover:bg-brandCobalt/15 border border-transparent hover:border-brandCyan/25 transition-all"
                 >
                   <GitHubIcon className="w-3.5 h-3.5" />
                   <span>GitHub</span>
-                  <ArrowUpRight className="w-3 h-3 text-content-muted" aria-hidden="true" />
+                  <ArrowUpRight className="w-3 h-3 text-brandCyan/60" aria-hidden="true" />
                 </a>
 
                 <a
                   href="https://t.me/Asliddin_Choriyev_Portfolio"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono text-content-secondary hover:text-content-primary hover:bg-white/[0.05] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono text-content-secondary hover:text-brandIce hover:bg-brandCobalt/15 border border-transparent hover:border-brandCyan/25 transition-all"
                 >
                   <TelegramIcon className="w-3.5 h-3.5" />
                   <span>Telegram</span>
-                  <ArrowUpRight className="w-3 h-3 text-content-muted" aria-hidden="true" />
+                  <ArrowUpRight className="w-3 h-3 text-brandCyan/60" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -87,12 +87,14 @@ export const HeroSection: React.FC = () => {
 
           {/* Right Widescreen Build Index Ledger */}
           <div className="lg:col-span-5 hero-reveal-delay-2">
-            <div className="rounded-2xl specular-surface p-6 sm:p-7 space-y-5">
+            <div className="rounded-2xl specular-surface brand-top-beam overflow-hidden p-6 sm:p-7 space-y-5">
               <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-content-border font-mono text-[11px]">
-                <span className="uppercase tracking-[0.15em] text-content-muted">
+                <span className="uppercase tracking-[0.15em] text-content-secondary">
                   Engineering Index
                 </span>
-                <span className="text-content-secondary">06 Verified Builds</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-brandCobalt/20 border border-brandCyan/25 text-brandCyan whitespace-nowrap shrink-0">
+                  06 Verified Builds
+                </span>
               </div>
 
               <div className="divide-y divide-content-border text-sm">
@@ -101,14 +103,14 @@ export const HeroSection: React.FC = () => {
                   className="py-3.5 first:pt-0 flex items-start justify-between gap-4 group"
                 >
                   <div className="space-y-1">
-                    <span className="block font-medium text-content-primary group-hover:text-white transition-colors">
+                    <span className="block font-medium text-content-primary group-hover:text-brandIce transition-colors">
                       Telegram Bot Architecture
                     </span>
                     <span className="block font-mono text-xs text-content-muted">
                       QuizBot &bull; UDEA Edulab LMS Bot (aiogram 3, PTB 22)
                     </span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-content-muted group-hover:text-content-primary shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-content-muted group-hover:text-brandCyan shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </a>
 
                 <a
@@ -116,14 +118,14 @@ export const HeroSection: React.FC = () => {
                   className="py-3.5 flex items-start justify-between gap-4 group"
                 >
                   <div className="space-y-1">
-                    <span className="block font-medium text-content-primary group-hover:text-white transition-colors">
+                    <span className="block font-medium text-content-primary group-hover:text-brandIce transition-colors">
                       Cross-Platform Mobile Apps
                     </span>
                     <span className="block font-mono text-xs text-content-muted">
                       Qur&rsquo;on Karim &bull; DayOS Mobile (React Native, Expo, SQLite)
                     </span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-content-muted group-hover:text-content-primary shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-content-muted group-hover:text-brandCyan shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </a>
 
                 <a
@@ -132,7 +134,7 @@ export const HeroSection: React.FC = () => {
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-content-primary group-hover:text-white transition-colors">
+                      <span className="font-medium text-content-primary group-hover:text-brandIce transition-colors">
                         Applied AI &amp; Web Systems
                       </span>
                       <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emeraldAccent">
@@ -144,7 +146,7 @@ export const HeroSection: React.FC = () => {
                       UZEX AI Agent (500k deals) &bull; Bozorchi AI Mini App
                     </span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-content-muted group-hover:text-content-primary shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-content-muted group-hover:text-brandCyan shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -155,7 +157,7 @@ export const HeroSection: React.FC = () => {
         <dl className="hero-reveal-delay-2 mt-14 md:mt-18 border-y border-content-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-5 sm:gap-x-8 lg:gap-0 py-5 lg:py-0 lg:divide-x lg:divide-content-border">
           <div className="lg:py-5 lg:pr-6">
             <dt className="font-mono text-[10px] uppercase tracking-[0.15em] text-content-muted">
-              01 / Core Focus
+              <span className="text-brandCyan">01</span> / Core Focus
             </dt>
             <dd className="mt-1.5 text-sm font-medium text-content-primary">
               Web, Mobile &amp; Bot Engineering
@@ -164,7 +166,7 @@ export const HeroSection: React.FC = () => {
 
           <div className="lg:py-5 lg:px-6">
             <dt className="font-mono text-[10px] uppercase tracking-[0.15em] text-content-muted">
-              02 / Web &amp; Mobile
+              <span className="text-brandCyan">02</span> / Web &amp; Mobile
             </dt>
             <dd className="mt-1.5 text-sm font-medium text-content-primary">
               React &bull; React Native &bull; Expo &bull; TypeScript
@@ -173,7 +175,7 @@ export const HeroSection: React.FC = () => {
 
           <div className="lg:py-5 lg:px-6">
             <dt className="font-mono text-[10px] uppercase tracking-[0.15em] text-content-muted">
-              03 / Backend &amp; Data
+              <span className="text-brandCyan">03</span> / Backend &amp; Data
             </dt>
             <dd className="mt-1.5 text-sm font-medium text-content-primary">
               Python &bull; FastAPI &bull; aiogram 3 &bull; SQLite
@@ -182,7 +184,7 @@ export const HeroSection: React.FC = () => {
 
           <div className="lg:py-5 lg:pl-6">
             <dt className="font-mono text-[10px] uppercase tracking-[0.15em] text-content-muted">
-              04 / Education
+              <span className="text-brandCyan">04</span> / Education
             </dt>
             <dd className="mt-1.5 text-sm font-medium text-content-primary">
               UDEA &times; Coventry University (UK)
