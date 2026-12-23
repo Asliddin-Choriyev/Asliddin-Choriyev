@@ -1,140 +1,140 @@
 import React from 'react';
 import { ProjectEntry, ProjectStatus } from '../../collections/projects';
 import { Card } from '../common/Card';
-import { Badge } from '../common/Badge';
-import { ArrowUpRight, CheckCircle2, Clock, Users, User } from 'lucide-react';
+import { GitHubIcon } from '../common/Icons';
+import { ArrowUpRight } from 'lucide-react';
 
 interface ProjectCardProps {
   project: ProjectEntry;
+  index: number;
   onOpenCaseStudy: (slug: string) => void;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStudy }) => {
-  const getStatusVariant = (status: ProjectStatus): 'amber' | 'cyan' | 'emerald' | 'default' => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onOpenCaseStudy }) => {
+  const getStatusDotColor = (status: ProjectStatus): string => {
     switch (status) {
-      case 'Prototype':
+      case 'Live Deployment':
       case 'Completed':
-      case 'Ongoing':
-        return 'emerald';
-      case 'In Development':
-      case 'In Progress':
-      case 'University Project':
-        return 'cyan';
-      case 'Concept Development':
-      case 'Exploring':
-      case 'Planning':
-        return 'amber';
+        return 'bg-emeraldAccent';
+      case 'Active Build':
+        return 'bg-cyanAccent';
+      case 'Functional · Pending Approval':
+        return 'bg-amberAccent';
       default:
-        return 'default';
+        return 'bg-white/40';
     }
   };
 
+  const formattedIndex = String(index + 1).padStart(2, '0');
+
   return (
     <Card
+      hoverEffect
       onClick={() => onOpenCaseStudy(project.slug)}
-      className="p-6 sm:p-7 flex flex-col justify-between group transition-all duration-200 cursor-pointer hover:border-accent/40"
+      className="p-7 sm:p-8 flex flex-col justify-between group"
     >
-      <div className="space-y-4">
-        {/* Top Eyebrow Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-content-border">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] text-accent uppercase tracking-wider">
-              {project.primaryCategory}
-            </span>
+      <div className="space-y-5">
+        {/* Minimal Editorial Eyebrow */}
+        <div className="flex items-center justify-between gap-3 font-mono text-[11px]">
+          <div className="flex items-center gap-2 text-content-muted">
+            <span>{formattedIndex}</span>
+            <span className="text-white/15" aria-hidden="true">/</span>
+            <span className="text-content-secondary">{project.primaryCategory}</span>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Nature of Ownership */}
-            <span className="inline-flex items-center gap-1 font-mono text-[10px] text-content-muted">
-              {project.ownership.nature === 'Individual' ? (
-                <User className="w-3 h-3 text-content-secondary" />
-              ) : (
-                <Users className="w-3 h-3 text-cyanAccent" />
-              )}
-              <span>{project.ownership.nature}</span>
-            </span>
-
-            {/* Status Badge */}
-            <Badge variant={getStatusVariant(project.status)} size="sm" dot>
-              {project.status}
-            </Badge>
+          <div className="inline-flex items-center gap-1.5 text-content-muted shrink-0">
+            <span className={`w-1.5 h-1.5 rounded-full ${getStatusDotColor(project.status)}`} aria-hidden="true" />
+            <span>{project.status}</span>
           </div>
         </div>
 
-        {/* Title & Tagline */}
-        <div className="space-y-1.5">
-          <h3 className="text-xl font-bold text-content-primary group-hover:text-accent transition-colors flex items-center justify-between">
-            <span>{project.title}</span>
-            <ArrowUpRight className="w-4 h-4 text-content-muted group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-2" />
+        {/* Title & Summary */}
+        <div className="space-y-2.5">
+          <h3 className="text-xl sm:text-[1.35rem] font-semibold tracking-[-0.025em] text-content-primary leading-snug">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenCaseStudy(project.slug);
+              }}
+              className="text-left w-full flex items-start justify-between gap-3 focus:outline-none focus-visible:underline"
+            >
+              <span className="group-hover:text-white transition-colors">{project.title}</span>
+              <span className="w-7 h-7 rounded-full border border-white/[0.08] group-hover:border-white/25 group-hover:bg-white/[0.06] flex items-center justify-center shrink-0 mt-0.5 transition-all">
+                <ArrowUpRight
+                  className="w-3.5 h-3.5 text-content-muted group-hover:text-content-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </button>
           </h3>
-          <p className="text-xs sm:text-sm text-accent font-medium leading-relaxed">
-            {project.tagline}
+
+          <p className="text-[13.5px] sm:text-sm text-content-secondary leading-[1.68]">
+            {project.summary}
           </p>
         </div>
 
-        {/* Summary */}
-        <p className="text-xs sm:text-sm text-content-secondary leading-relaxed line-clamp-3">
-          {project.summary}
-        </p>
-
-        {/* Working Capabilities or Status Nuance Highlight */}
-        {project.capabilities?.workingCapabilities && project.capabilities.workingCapabilities.length > 0 ? (
-          <div className="p-3 rounded-lg bg-surface/70 border border-content-border space-y-1.5">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-emeraldAccent flex items-center gap-1.5">
-              <CheckCircle2 className="w-3 h-3 text-emeraldAccent" />
-              Verified Working Feature
-            </span>
-            <p className="text-xs text-content-secondary line-clamp-2">
-              {project.capabilities.workingCapabilities[0]}
-            </p>
-          </div>
-        ) : project.statusNuance ? (
-          <div className="p-3 rounded-lg bg-surface/70 border border-content-border space-y-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-amberAccent flex items-center gap-1.5">
-              <Clock className="w-3 h-3 text-amberAccent" />
-              Development Stage
-            </span>
-            <p className="text-xs text-content-secondary">
-              {project.statusNuance}
-            </p>
-          </div>
-        ) : null}
-
-        {/* Technologies Actually Used (if populated) */}
-        {project.technologies?.actuallyUsed && project.technologies.actuallyUsed.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {project.technologies.actuallyUsed.slice(0, 3).map((tech) => (
-              <span
-                key={tech}
-                className="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-elevated text-content-secondary border border-content-border"
+        {/* Clean Unboxed Highlight Lines */}
+        {project.capabilities.workingCapabilities.length > 0 && (
+          <ul className="space-y-1.5 pt-1">
+            {project.capabilities.workingCapabilities.slice(0, 3).map((cap) => (
+              <li
+                key={cap}
+                className="flex items-start gap-2.5 text-xs text-content-secondary/90 leading-relaxed"
               >
-                {tech}
-              </span>
+                <span className="font-mono text-content-muted select-none" aria-hidden="true">&mdash;</span>
+                <span>{cap}</span>
+              </li>
             ))}
-            {project.technologies.actuallyUsed.length > 3 && (
-              <span className="text-[11px] font-mono px-1.5 py-0.5 text-content-muted">
-                +{project.technologies.actuallyUsed.length - 3} more
-              </span>
-            )}
-          </div>
+          </ul>
         )}
       </div>
 
-      {/* Footer Strip */}
-      <div className="pt-5 mt-5 border-t border-content-border flex items-center justify-between text-xs">
-        <span className="font-mono text-content-muted text-[11px]">
-          {project.timeline?.lastUpdated ? `Updated ${project.timeline.lastUpdated}` : 'Case Study Available'}
-        </span>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onOpenCaseStudy(project.slug);
-          }}
-          className="inline-flex items-center gap-1 text-xs font-mono text-accent hover:text-accent-hover font-medium focus:outline-none focus-visible:underline"
-        >
-          <span>Read Case Study</span>
-          <span aria-hidden="true">&rarr;</span>
-        </button>
+      {/* Hairline Footer: Stack + Direct Actions */}
+      <div className="pt-5 mt-7 border-t border-content-border space-y-3.5">
+        <div className="font-mono text-[11px] text-content-muted leading-relaxed">
+          {project.technologies.actuallyUsed.slice(0, 5).join(' · ')}
+          {project.technologies.actuallyUsed.length > 5
+            ? ` · +${project.technologies.actuallyUsed.length - 5}`
+            : ''}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {project.evidenceAndLinks && project.evidenceAndLinks.length > 0 ? (
+              project.evidenceAndLinks.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] hover:border-white/20 text-[11px] font-mono text-content-primary transition-colors"
+                >
+                  {link.type === 'github' && <GitHubIcon className="w-3 h-3" />}
+                  <span>{link.type === 'github' ? 'GitHub' : link.label}</span>
+                  <ArrowUpRight className="w-3 h-3 text-content-muted" aria-hidden="true" />
+                </a>
+              ))
+            ) : (
+              <span className="font-mono text-[11px] text-content-muted">
+                Local / Unpublished codebase
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenCaseStudy(project.slug);
+            }}
+            className="inline-flex items-center gap-1 text-xs font-medium text-content-secondary group-hover:text-content-primary transition-colors focus:outline-none focus-visible:underline ml-auto"
+          >
+            <span>Case study</span>
+            <span className="font-mono transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
       </div>
     </Card>
   );

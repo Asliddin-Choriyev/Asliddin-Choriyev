@@ -1,21 +1,26 @@
 import { ProjectEntry } from '../types';
-import { jarvisAiAssistant } from './jarvis-ai-assistant';
-import { businessWorlds } from './business-worlds';
-import { examSprint } from './examsprint';
-import { webDigitalExperiments } from './web-digital-experiments';
+import { quizbotProject } from './quizbot';
+import { uzexAiProject } from './uzex-ai';
+import { quranMobileProject } from './quran-mobile-app';
+import { dayosMobileProject } from './dayos-mobile';
+import { udeaEdulabTelegramBot } from './udea-edulab-telegram-bot';
+import { bozorchiAiProject } from './bozorchi-ai';
 
 /**
- * Project Collection Registry
- * 
- * Featured Projects directly from Asliddin Choriyev's profile:
- * 01. Jarvis — Personal AI Assistant (Artificial Intelligence)
- * 02. Business Worlds (Educational Technology / Simulation)
- * 03. ExamSprint (Educational Technology / Team Project)
- * 04. Web Development & Digital Experiments (Web Development / Software)
+ * Verified Independent Projects Collection
+ *
+ * 01. QuizBot — Telegram Assessment Platform (Python, aiogram 3, aiosqlite)
+ * 02. UZEX AI Agent — Commodity Exchange Analytics (FastAPI, DuckDB, OpenAI, Vercel)
+ * 03. Qur'on Karim — Offline-First Mobile App (React Native, Expo, TypeScript, expo-sqlite, Zustand)
+ * 04. DayOS Mobile — Student Daily Planner (React Native CLI, Expo, TypeScript, AsyncStorage)
+ * 05. UDEA Edulab Telegram Bot (Python, Edulab LMS API, Telegram Bot)
+ * 06. Bozorchi AI — Wholesale Market Mini App (React, TypeScript, Tailwind, PTB)
  */
 export const allRawProjects: ProjectEntry[] = [
-  jarvisAiAssistant,
-  businessWorlds,
-  examSprint,
-  webDigitalExperiments,
+  quizbotProject,
+  uzexAiProject,
+  quranMobileProject,
+  dayosMobileProject,
+  udeaEdulabTelegramBot,
+  bozorchiAiProject,
 ];

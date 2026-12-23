@@ -1,125 +1,35 @@
 import React from 'react';
-import { socialLinks } from '../../data/socials';
-import { GitHubIcon, LinkedInIcon, TelegramIcon, EmailIcon } from './Icons';
 
 export const Footer: React.FC = () => {
-  const getIcon = (platform: string) => {
-    switch (platform) {
-      case 'GitHub':
-        return <GitHubIcon className="w-4 h-4" />;
-      case 'LinkedIn':
-        return <LinkedInIcon className="w-4 h-4" />;
-      case 'Telegram':
-        return <TelegramIcon className="w-4 h-4" />;
-      default:
-        return <EmailIcon className="w-4 h-4" />;
-    }
-  };
-
   return (
-    <footer className="border-t border-content-border bg-surface-subtle pt-16 pb-12 mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-content-border">
-          {/* Identity & Core Philosophy */}
-          <div className="md:col-span-6 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-surface-card border border-content-border flex items-center justify-center overflow-hidden shrink-0">
-                <img
-                  src="/images/circleLogo.png"
-                  alt="Asliddin Choriyev Logo"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <span className="font-bold text-base tracking-tight text-content-primary">
-                Asliddin Choriyev
-              </span>
-            </div>
-            <p className="text-sm text-content-secondary max-w-md leading-relaxed">
-              IT Specialist building at the intersection of technology, software development, and innovation.
-            </p>
+    <footer className="border-t border-content-border py-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-content-muted">
+        <div className="flex items-center gap-2.5">
+          <div className="w-6 h-6 rounded-full bg-surface-card border border-white/10 overflow-hidden shrink-0">
+            <img
+              src="./images/circleLogo.png"
+              alt="Asliddin Choriyev logo"
+              className="w-full h-full object-cover"
+            />
           </div>
-
-          {/* Quick Links */}
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-content-muted">
-              Navigation
-            </h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="#about" className="text-content-secondary hover:text-accent transition-colors">
-                  About &amp; Approach
-                </a>
-              </li>
-              <li>
-                <a href="#education" className="text-content-secondary hover:text-accent transition-colors">
-                  Education &amp; Pathway
-                </a>
-              </li>
-              <li>
-                <a href="#projects" className="text-content-secondary hover:text-accent transition-colors">
-                  Projects &amp; Case Studies
-                </a>
-              </li>
-              <li>
-                <a href="#skills" className="text-content-secondary hover:text-accent transition-colors">
-                  Skills &amp; Tooling
-                </a>
-              </li>
-              <li>
-                <a href="#activities" className="text-content-secondary hover:text-accent transition-colors">
-                  Activities & Certifications
-                </a>
-              </li>
-              <li>
-                <a href="#insights" className="text-content-secondary hover:text-accent transition-colors">
-                  Development Journal
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="text-content-secondary hover:text-accent transition-colors">
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Verified Channels */}
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-content-muted">
-              Connect
-            </h4>
-            <div className="flex flex-col space-y-2">
-              {socialLinks.map((item) => (
-                <a
-                  key={item.platform}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-content-secondary hover:text-content-primary transition-colors group"
-                >
-                  <span className="p-1 rounded bg-surface-card border border-content-border text-content-muted group-hover:text-accent group-hover:border-accent/40 transition-colors">
-                    {getIcon(item.platform)}
-                  </span>
-                  <span>{item.platform}</span>
-                  <span className="text-xs font-mono text-content-muted">({item.handle})</span>
-                </a>
-              ))}
-            </div>
-          </div>
+          <span className="text-content-secondary font-medium">Asliddin Choriyev</span>
+          <span className="text-white/15" aria-hidden="true">/</span>
+          <span className="font-mono text-[11px]">Uzbekistan &bull; {new Date().getFullYear()}</span>
         </div>
 
-        {/* Bottom Colophon */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-content-muted">
-          <div>
-            &copy; {new Date().getFullYear()} Asliddin Choriyev. Learning, building, and experimenting.
-          </div>
-          <div className="flex items-center gap-4">
-            <span>Built with React + TypeScript + Tailwind</span>
-            <span>&bull;</span>
-            <a href="#" className="hover:text-content-secondary transition-colors">
-              Back to top ↑
-            </a>
-          </div>
+        <div className="flex flex-wrap items-center justify-center gap-5 font-mono text-[11px]">
+          <a href="#projects" className="hover:text-content-primary transition-colors">
+            Work
+          </a>
+          <a href="#skills" className="hover:text-content-primary transition-colors">
+            Capabilities
+          </a>
+          <a href="#about" className="hover:text-content-primary transition-colors">
+            About
+          </a>
+          <a href="#" className="text-content-secondary hover:text-content-primary transition-colors">
+            Top &uarr;
+          </a>
         </div>
       </div>
     </footer>

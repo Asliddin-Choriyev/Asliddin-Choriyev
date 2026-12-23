@@ -22,19 +22,23 @@ export const Button: React.FC<ButtonProps> = ({
   className = '',
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-50 disabled:pointer-events-none select-none';
+  const baseStyles =
+    'inline-flex items-center justify-center font-medium transition-all duration-200 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-50 disabled:pointer-events-none select-none';
 
   const sizeStyles = {
-    sm: 'text-xs px-3.5 py-1.5 gap-1.5 font-mono tracking-wide',
+    sm: 'text-xs px-3.5 py-1.5 gap-1.5 font-mono',
     md: 'text-sm px-5 py-2.5 gap-2 font-sans',
-    lg: 'text-base px-6 py-3.5 gap-2.5 font-sans font-semibold',
+    lg: 'text-sm px-6 py-3 gap-2 font-sans',
   };
 
   const variantStyles = {
-    primary: 'bg-accent text-canvas font-semibold hover:bg-accent-hover shadow-subtle-glow active:scale-[0.98]',
-    secondary: 'bg-surface-card hover:bg-surface-hover text-content-primary border border-content-border hover:border-content-borderStrong active:scale-[0.98]',
-    outline: 'bg-transparent text-content-primary border border-content-border hover:border-accent hover:text-accent active:scale-[0.98]',
-    ghost: 'bg-transparent text-content-secondary hover:text-content-primary hover:bg-surface-card/60',
+    primary:
+      'bg-content-primary text-canvas font-medium hover:bg-white shadow-[0_1px_2px_rgba(0,0,0,0.4)] active:scale-[0.985]',
+    secondary:
+      'bg-white/[0.04] hover:bg-white/[0.08] text-content-primary border border-white/[0.1] hover:border-white/[0.2] active:scale-[0.985]',
+    outline:
+      'bg-transparent text-content-primary border border-white/[0.12] hover:border-white/[0.28] active:scale-[0.985]',
+    ghost: 'bg-transparent text-content-secondary hover:text-content-primary hover:bg-white/[0.05]',
   };
 
   const combinedClasses = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;

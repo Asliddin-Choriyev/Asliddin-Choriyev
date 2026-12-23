@@ -16,8 +16,8 @@ export const Card: React.FC<CardProps> = ({
   return (
     <div
       onClick={onClick}
-      className={`bg-surface-card rounded-xl border border-content-border ${
-        hoverEffect ? 'transition-all duration-200 hover:border-accent/40 hover:shadow-subtle-glow' : ''
+      className={`rounded-2xl ${
+        hoverEffect ? 'specular-surface-interactive' : 'specular-surface'
       } ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
       {children}

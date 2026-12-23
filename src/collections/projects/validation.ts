@@ -43,14 +43,11 @@ export function validateProject(project: unknown): ValidationResult {
   }
 
   const validStatuses = [
-    'In Development',
-    'Concept Development',
-    'University Project',
-    'Ongoing',
-    'Exploring',
-    'Planning',
-    'In Progress',
-    'Prototype',
+    'Live Deployment',
+    'Active Build',
+    'Local Build · Unpublished',
+    'Functional · Pending Approval',
+    'Competition Prototype',
     'Completed',
     'Archived',
   ];

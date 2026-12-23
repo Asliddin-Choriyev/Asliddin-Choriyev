@@ -19,48 +19,52 @@ export const ProjectFilter: React.FC<ProjectFilterProps> = ({
   totalProjects,
 }) => {
   return (
-    <div className="flex flex-wrap items-center gap-2 mb-10" role="tablist" aria-label="Filter projects by category">
-      {/* "All" Option */}
+    <div
+      className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-2xl bg-white/[0.025] border border-content-border mb-10"
+      role="tablist"
+      aria-label="Filter projects by category"
+    >
       <button
+        type="button"
         role="tab"
         aria-selected={selectedCategory === 'All'}
         onClick={() => onSelectCategory('All')}
-        className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
           selectedCategory === 'All'
-            ? 'bg-accent text-canvas font-semibold shadow-subtle-glow'
-            : 'bg-surface-card hover:bg-surface-hover text-content-secondary hover:text-content-primary border border-content-border'
+            ? 'bg-content-primary text-canvas shadow-sm'
+            : 'text-content-secondary hover:text-content-primary hover:bg-white/[0.04]'
         }`}
       >
-        <span>All Initiatives</span>
+        <span>All</span>
         <span
-          className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-            selectedCategory === 'All' ? 'bg-canvas/20 text-canvas' : 'bg-surface-elevated text-content-muted'
+          className={`font-mono text-[10px] ${
+            selectedCategory === 'All' ? 'text-canvas/70' : 'text-content-muted'
           }`}
         >
           {totalProjects}
         </span>
       </button>
 
-      {/* Dynamically derived categories */}
       {categories.map((cat) => {
         const isSelected = selectedCategory === cat.name;
 
         return (
           <button
+            type="button"
             key={cat.name}
             role="tab"
             aria-selected={isSelected}
             onClick={() => onSelectCategory(cat.name)}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 ${
               isSelected
-                ? 'bg-accent text-canvas font-semibold shadow-subtle-glow'
-                : 'bg-surface-card hover:bg-surface-hover text-content-secondary hover:text-content-primary border border-content-border'
+                ? 'bg-content-primary text-canvas shadow-sm'
+                : 'text-content-secondary hover:text-content-primary hover:bg-white/[0.04]'
             }`}
           >
             <span>{cat.name}</span>
             <span
-              className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                isSelected ? 'bg-canvas/20 text-canvas' : 'bg-surface-elevated text-content-muted'
+              className={`font-mono text-[10px] ${
+                isSelected ? 'text-canvas/70' : 'text-content-muted'
               }`}
             >
               {cat.count}

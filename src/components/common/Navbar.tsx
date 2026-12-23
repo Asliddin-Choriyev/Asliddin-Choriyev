@@ -7,12 +7,11 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
+  { label: 'Work', href: '#projects' },
+  { label: 'Capabilities', href: '#skills' },
   { label: 'About', href: '#about' },
   { label: 'Education', href: '#education' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
   { label: 'Activities', href: '#activities' },
-  { label: 'Insights', href: '#insights' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -27,76 +26,102 @@ export const Navbar: React.FC = () => {
         setMobileMenuOpen(false);
       }
     };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 768 && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 16);
 
-      // Simple active section detection
       const sections = navItems.map((item) => item.href.substring(1));
-      const scrollPos = window.scrollY + 120;
+
+      if (
+        window.scrollY > 100 &&
+        window.innerHeight + Math.round(window.scrollY) >=
+          document.documentElement.scrollHeight - 40
+      ) {
+        setActiveSection(sections[sections.length - 1]);
+        return;
+      }
+
+      const scrollPos = window.scrollY + 140;
+      let matched = '';
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(sections[i]);
+          matched = sections[i];
           break;
         }
       }
+
+      setActiveSection(matched);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 bg-canvas/90 backdrop-blur-md transition-all duration-200 ${
         isScrolled
-          ? 'bg-canvas/85 backdrop-blur-md border-b border-content-border shadow-lg shadow-black/20 py-3.5'
-          : 'bg-transparent py-5'
+          ? 'border-b border-content-border py-3'
+          : 'border-b border-transparent py-4'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-content-primary focus:text-canvas focus:text-xs focus:font-mono focus:font-medium"
+      >
+        Skip to content
+      </a>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Logo / Monogram */}
+          {/* Minimal Brand Identity */}
           <a
             href="#"
-            className="flex items-center gap-3 group focus:outline-none"
-            aria-label="Asliddin Choriyev - Home"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-full pr-2"
+            aria-label="Asliddin Choriyev - Back to top"
           >
-            <div className="w-10 h-10 rounded-full bg-surface-card border border-content-border group-hover:border-accent/60 flex items-center justify-center overflow-hidden transition-all duration-200 shadow-sm shrink-0">
+            <div className="w-8 h-8 rounded-full bg-surface-card border border-white/[0.12] group-hover:border-white/30 flex items-center justify-center overflow-hidden transition-colors shrink-0">
               <img
-                src="/images/circleLogo.png"
-                alt="Asliddin Choriyev Logo"
+                src="./images/circleLogo.png"
+                alt="Asliddin Choriyev logo"
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold tracking-tight text-content-primary group-hover:text-accent transition-colors">
-                Asliddin Choriyev
-              </span>
-              <span className="text-[11px] font-mono text-content-muted uppercase tracking-wider">
-                IT Specialist
-              </span>
-            </div>
+            <span className="text-[13.5px] font-medium tracking-[-0.015em] text-content-primary">
+              Asliddin Choriyev
+            </span>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 bg-surface-card/60 backdrop-blur-sm px-3 py-1.5 rounded-full border border-content-border">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`text-xs font-medium px-3.5 py-1.5 rounded-full transition-all duration-150 ${
+                  className={`text-[13px] px-3 py-1.5 rounded-full transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
                     isActive
-                      ? 'bg-accent/15 text-accent font-semibold'
-                      : 'text-content-secondary hover:text-content-primary hover:bg-surface-elevated/50'
+                      ? 'text-content-primary bg-white/[0.08] font-medium'
+                      : 'text-content-secondary hover:text-content-primary'
                   }`}
                 >
                   {item.label}
@@ -105,25 +130,25 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Action Button & Mobile Toggle */}
-          <div className="flex items-center gap-3">
+          {/* Right CTA & Mobile Button */}
+          <div className="flex items-center gap-2.5">
             <a
               href="#contact"
-              className="hidden lg:inline-flex items-center gap-1.5 text-xs font-mono tracking-wide px-4 py-2 rounded-lg bg-surface-card hover:bg-surface-hover border border-content-border hover:border-accent/40 text-content-primary transition-all duration-200"
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-medium px-3.5 py-1.5 rounded-full bg-content-primary text-canvas hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
-              <span>Get in Touch</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-accent" />
+              <span>Get in touch</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
 
-            {/* Mobile Hamburger Button */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg bg-surface-card border border-content-border text-content-secondary hover:text-content-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              aria-label="Toggle mobile menu"
+              className="md:hidden p-2 rounded-full bg-white/[0.05] border border-white/[0.1] text-content-secondary hover:text-content-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
@@ -131,8 +156,11 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div id="mobile-navigation" className="md:hidden bg-surface-card/95 backdrop-blur-xl border-b border-content-border px-6 py-6 animate-in slide-in-from-top duration-200">
-          <nav className="flex flex-col space-y-3">
+        <div
+          id="mobile-navigation"
+          className="md:hidden bg-[#0E0E12] border-b border-content-border px-6 py-5 drawer-enter"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
@@ -140,26 +168,17 @@ export const Navbar: React.FC = () => {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-sm font-medium py-2 px-3 rounded-lg transition-colors flex items-center justify-between ${
+                  className={`text-sm py-2.5 px-3 rounded-xl transition-colors flex items-center justify-between ${
                     isActive
-                      ? 'bg-accent/15 text-accent font-semibold'
-                      : 'text-content-secondary hover:text-content-primary hover:bg-surface-elevated'
+                      ? 'bg-white/[0.08] text-content-primary font-medium'
+                      : 'text-content-secondary hover:text-content-primary hover:bg-white/[0.04]'
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-xs text-content-muted">→</span>
+                  <span className="font-mono text-xs text-content-muted" aria-hidden="true">&rarr;</span>
                 </a>
               );
             })}
-            <div className="pt-4 border-t border-content-border">
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center block text-xs font-mono uppercase tracking-wider py-2.5 rounded-lg bg-accent text-canvas font-semibold"
-              >
-                Get in Touch
-              </a>
-            </div>
           </nav>
         </div>
       )}

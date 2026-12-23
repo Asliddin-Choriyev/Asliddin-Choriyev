@@ -17,8 +17,8 @@ export const Badge: React.FC<BadgeProps> = ({
   className = '',
   dot = false,
 }) => {
-  const baseStyles = 'inline-flex items-center rounded-full font-medium tracking-wide uppercase transition-colors';
-  
+  const baseStyles = 'inline-flex items-center rounded-full font-normal tracking-tight transition-colors';
+
   const sizeStyles = {
     sm: 'text-[11px] px-2.5 py-0.5 gap-1.5',
     md: 'text-xs px-3 py-1 gap-2',
@@ -27,23 +27,23 @@ export const Badge: React.FC<BadgeProps> = ({
   const fontStyle = isMono ? 'font-mono' : 'font-sans';
 
   const variantStyles = {
-    default: 'bg-surface-elevated text-content-secondary border border-content-border',
-    accent: 'bg-accent/10 text-accent border border-accent/25',
-    cyan: 'bg-cyanAccent/10 text-cyanAccent border border-cyanAccent/25',
-    amber: 'bg-amberAccent/10 text-amberAccent border border-amberAccent/25',
-    emerald: 'bg-emeraldAccent/10 text-emeraldAccent border border-emeraldAccent/25',
-    outline: 'bg-transparent text-content-secondary border border-content-border',
-    neutral: 'bg-surface-card text-content-primary border border-content-border',
+    default: 'bg-white/[0.04] text-content-secondary border border-white/[0.08]',
+    accent: 'bg-white/[0.08] text-content-primary border border-white/[0.14]',
+    cyan: 'bg-white/[0.04] text-content-secondary border border-white/[0.08]',
+    amber: 'bg-amberAccent/[0.06] text-amberAccent/90 border border-amberAccent/20',
+    emerald: 'bg-emeraldAccent/[0.06] text-emeraldAccent border border-emeraldAccent/20',
+    outline: 'bg-transparent text-content-muted border border-white/[0.09]',
+    neutral: 'bg-surface-card text-content-secondary border border-white/[0.08]',
   };
 
   const dotColors = {
     default: 'bg-content-muted',
-    accent: 'bg-accent',
+    accent: 'bg-content-primary',
     cyan: 'bg-cyanAccent',
     amber: 'bg-amberAccent',
     emerald: 'bg-emeraldAccent',
-    outline: 'bg-content-secondary',
-    neutral: 'bg-content-primary',
+    outline: 'bg-content-muted',
+    neutral: 'bg-content-secondary',
   };
 
   return (

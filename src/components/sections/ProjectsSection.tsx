@@ -11,59 +11,63 @@ export const ProjectsSection: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const { activeSlug, activeProject, openProject, closeProject } = useProjectRoute();
 
-  // All published projects from the content collection
   const allProjects = useMemo(() => getAllProjects(), []);
-
-  // Dynamically derived category pills with project counts
   const categories = useMemo(() => getCategoriesWithCounts(), []);
 
-  // Filtered project list
   const filteredProjects = useMemo(() => {
     if (selectedCategory === 'All') return allProjects;
     return allProjects.filter((p) => p.primaryCategory === selectedCategory);
   }, [allProjects, selectedCategory]);
 
   return (
-    <section id="projects" className="py-20 md:py-28 border-t border-content-border/60 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-16 md:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="03 // INITIATIVES & EXPLORATION"
-          title="Projects & Practical Initiatives"
-          subtitle="An extensible portfolio of practical experiments, software prototypes, and business analysis concepts. Each initiative reflects genuine learning, architectural decisions, and current progress."
+          index="01"
+          eyebrow="Selected Work"
+          title="Independent projects &"
+          serifAccent="working systems."
+          subtitle="Cross-platform React Native mobile apps, asynchronous Python Telegram bots, FastAPI analytical tools, and React web builds."
         />
 
-        {/* Dynamic Category Filter Bar */}
-        <ProjectFilter
-          categories={categories}
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-          totalProjects={allProjects.length}
-        />
+        {categories.length > 1 && (
+          <ProjectFilter
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
+            totalProjects={allProjects.length}
+          />
+        )}
 
-        {/* Dynamic Project Grid */}
         {filteredProjects.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            {filteredProjects.map((project) => (
+          <div
+            className={
+              filteredProjects.length === 1
+                ? 'grid grid-cols-1 max-w-3xl'
+                : 'grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch'
+            }
+          >
+            {filteredProjects.map((project, idx) => (
               <ProjectCard
                 key={project.id}
                 project={project}
+                index={idx}
                 onOpenCaseStudy={openProject}
               />
             ))}
           </div>
         ) : (
-          <div className="p-12 rounded-2xl bg-surface-card border border-content-border text-center space-y-3">
-            <FolderGit2 className="w-8 h-8 text-content-muted mx-auto" />
-            <h4 className="text-base font-semibold text-content-primary">
-              No initiatives in this category yet
+          <div className="p-12 rounded-2xl specular-surface text-center space-y-3">
+            <FolderGit2 className="w-7 h-7 text-content-muted mx-auto" aria-hidden="true" />
+            <h4 className="text-base font-medium text-content-primary">
+              No projects in this category
             </h4>
             <p className="text-xs text-content-secondary max-w-sm mx-auto">
-              This category has no published entries yet. Check back as new academic and technical work is documented.
+              Select another filter above to view all published builds.
             </p>
           </div>
         )}
 
-        {/* Dynamic Case Study Modal Overlay */}
         <CaseStudyModal
           project={activeProject}
           isOpen={Boolean(activeSlug)}

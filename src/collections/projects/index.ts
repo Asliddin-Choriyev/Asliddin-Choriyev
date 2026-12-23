@@ -9,19 +9,17 @@ export * from './validation';
  * Returns all published projects, filtered and validated.
  */
 export function getAllProjects(options?: { includeDrafts?: boolean }): ProjectEntry[] {
-  return allRawProjects
-    .filter((project) => {
-      // Validate schema in development
-      const validation = validateProject(project);
-      if (!validation.valid && import.meta.env.DEV) {
-        console.warn(`[Project Collection] Invalid project: ${project.id}`, validation.errors);
-      }
+  return allRawProjects.filter((project) => {
+    const validation = validateProject(project);
+    if (!validation.valid && import.meta.env.DEV) {
+      console.warn(`[Project Collection] Invalid project: ${project.id}`, validation.errors);
+    }
 
-      if (options?.includeDrafts) {
-        return project.visibility !== 'archived';
-      }
-      return project.visibility === 'published';
-    });
+    if (options?.includeDrafts) {
+      return project.visibility !== 'archived';
+    }
+    return project.visibility === 'published';
+  });
 }
 
 /**
@@ -29,13 +27,9 @@ export function getAllProjects(options?: { includeDrafts?: boolean }): ProjectEn
  */
 export function getProjectBySlug(slug: string): ProjectEntry | undefined {
   const normalizedSlug = slug.trim().toLowerCase();
-  return getAllProjects({ includeDrafts: true }).find((project) => {
-    const pSlug = project.slug.toLowerCase();
-    return (
-      pSlug === normalizedSlug ||
-      (pSlug === 'jarvis-personal-ai-assistant' && normalizedSlug === 'personal-ai-assistant')
-    );
-  });
+  return getAllProjects({ includeDrafts: true }).find(
+    (project) => project.slug.toLowerCase() === normalizedSlug
+  );
 }
 
 /**

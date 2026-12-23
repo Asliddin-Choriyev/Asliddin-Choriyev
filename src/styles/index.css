@@ -1,79 +1,168 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #08090D;
-  --color-surface-subtle: #0D0F15;
-  --color-surface: #101218;
-  --color-surface-card: #141720;
-  --color-surface-hover: #1A1E2B;
-  --color-surface-elevated: #1F2433;
+  --color-canvas: #09090B;
+  --color-surface-subtle: #0D0D10;
+  --color-surface: #111115;
+  --color-surface-card: #131318;
+  --color-surface-hover: #18181E;
+  --color-surface-elevated: #1E1E26;
 
-  --color-accent: #8B9DFF;
-  --color-accent-hover: #A5B4FC;
-  --color-cyanAccent: #38BDF8;
-  --color-emeraldAccent: #10B981;
-  --color-amberAccent: #F59E0B;
+  --color-accent: #FAFAFA;
+  --color-accent-hover: #E4E4E7;
+  --color-cyanAccent: #67E8F9;
+  --color-emeraldAccent: #34D399;
+  --color-amberAccent: #FBBF24;
 
-  --color-content-primary: #F4F5F7;
-  --color-content-secondary: #9299A8;
-  --color-content-muted: #616A7D;
-  --color-content-border: rgba(255, 255, 255, 0.08);
+  --color-content-primary: #FAFAFA;
+  --color-content-secondary: #A1A1AA;
+  --color-content-muted: #63636E;
+  --color-content-border: rgba(255, 255, 255, 0.075);
   --color-content-borderStrong: rgba(255, 255, 255, 0.16);
 
-  --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  --shadow-subtle-glow: 0 0 30px -10px rgba(139, 157, 255, 0.15);
-  --shadow-cyan-glow: 0 0 30px -10px rgba(56, 189, 248, 0.15);
-  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #08090D;
-    color: #F4F5F7;
+    scroll-padding-top: 5.5rem;
+    background-color: #09090B;
+    color: #FAFAFA;
     font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
-    background-color: #08090D;
-    color: #F4F5F7;
+    background-color: #09090B;
+    color: #FAFAFA;
     overflow-x: hidden;
   }
 
-  /* Custom Sleek Scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #08090D;
+    background: #09090B;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #1F2433;
-    border-radius: 4px;
-    border: 2px solid #08090D;
+    background: #22222A;
+    border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #2D3449;
+    background: #343440;
   }
 }
 
-@utility editorial-card {
-  background-color: #141720;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+/* Architectural grid & top light wash */
+.architectural-backdrop {
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.055), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 100% 100%, 56px 56px, 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+}
 
-  &:hover {
-    border-color: rgba(139, 157, 255, 0.3);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 25px -8px rgba(139, 157, 255, 0.12);
+/* Subtle specular top edge on crafted surfaces */
+.specular-surface {
+  background-color: #121216;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 12px 32px -16px rgba(0, 0, 0, 0.65);
+}
+
+.specular-surface-interactive {
+  background-color: #121216;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  transition:
+    background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.specular-surface-interactive:hover {
+  background-color: #16161C;
+  border-color: rgba(255, 255, 255, 0.17);
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09), 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@utility hairline-border {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: heroReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-reveal-delay-1 {
+  animation: heroReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.hero-reveal-delay-2 {
+  animation: heroReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.modal-enter {
+  animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.drawer-enter {
+  animation: drawerSlideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-reveal,
+  .hero-reveal-delay-1,
+  .hero-reveal-delay-2,
+  .modal-enter,
+  .drawer-enter {
+    animation: none;
+  }
+
+  .specular-surface-interactive:hover {
+    transform: none;
+  }
 }
