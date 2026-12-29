@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CONTACT_DETAILS, socialLinks } from '../../data/socials';
 import { GitHubIcon, TelegramIcon } from '../common/Icons';
-import { ArrowUpRight, Check, Copy, FileText, Mail, Phone, AlertCircle } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileText, Loader2, Mail, Phone, Send, AlertCircle } from 'lucide-react';
 import { useLanguage } from '../../i18n';
 
 interface FormErrors {
@@ -19,8 +19,10 @@ export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [honey, setHoney] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [draftPrepared, setDraftPrepared] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'activation' | 'error'>('idle');
 
   const email = CONTACT_DETAILS.email;
   const directProfiles = socialLinks.filter((link) => link.platform !== 'Email');
@@ -60,9 +62,10 @@ export const ContactSection: React.FC = () => {
     return nextErrors;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setDraftPrepared(false);
+    if (isSending) return;
+    setSubmitStatus('idle');
 
     const validationErrors = validateForm();
     setErrors(validationErrors);
@@ -71,21 +74,72 @@ export const ContactSection: React.FC = () => {
       return;
     }
 
-    const subject = encodeURIComponent(`Portfolio Inquiry — ${name.trim()}`);
-    const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${senderEmail.trim()}\n\n${message.trim()}`
-    );
+    if (honey.trim()) {
+      setSubmitStatus('success');
+      return;
+    }
 
-    setDraftPrepared(true);
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    setIsSending(true);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: senderEmail.trim(),
+          message: message.trim(),
+          _replyto: senderEmail.trim(),
+          _subject: `Portfolio Message — ${name.trim()}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: honey,
+        }),
+      });
+
+      const data: { success?: boolean | string; message?: string } | null = await response
+        .json()
+        .catch(() => null);
+
+      const isSuccess =
+        response.ok && Boolean(data && (data.success === true || data.success === 'true'));
+
+      if (isSuccess) {
+        setSubmitStatus('success');
+        setName('');
+        setSenderEmail('');
+        setMessage('');
+        setErrors({});
+      } else if (data?.message && /activat/i.test(data.message)) {
+        setSubmitStatus('activation');
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleReset = () => {
     setName('');
     setSenderEmail('');
     setMessage('');
+    setHoney('');
     setErrors({});
-    setDraftPrepared(false);
+    setSubmitStatus('idle');
+  };
+
+  const focusMessageForm = () => {
+    const input = document.getElementById('contact-name') as HTMLInputElement | null;
+    if (input) {
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      input.focus({ preventScroll: true });
+    }
   };
 
   return (
@@ -115,13 +169,14 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 min-w-0">
-                  <a
-                    href={`mailto:${email}`}
+                  <button
+                    type="button"
+                    onClick={focusMessageForm}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full brand-cta font-medium text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/60"
                   >
                     <span>{t.contact.sendEmailButton}</span>
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  </a>
+                    <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
 
                   <button
                     type="button"
@@ -225,6 +280,17 @@ export const ContactSection: React.FC = () => {
                     {t.contact.form.helperNote}
                   </p>
                 </div>
+
+                <input
+                  type="text"
+                  name="_honey"
+                  value={honey}
+                  onChange={(e) => setHoney(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div className="space-y-1.5 min-w-0">
@@ -336,7 +402,7 @@ export const ContactSection: React.FC = () => {
                   )}
                 </div>
 
-                {draftPrepared && (
+                {submitStatus === 'success' && (
                   <div
                     role="status"
                     className="p-3 rounded-xl bg-emeraldAccent/10 border border-emeraldAccent/30 text-xs text-emeraldAccent leading-relaxed"
@@ -345,16 +411,44 @@ export const ContactSection: React.FC = () => {
                   </div>
                 )}
 
+                {submitStatus === 'activation' && (
+                  <div
+                    role="status"
+                    className="p-3 rounded-xl bg-amberAccent/10 border border-amberAccent/35 text-xs text-amberAccent leading-relaxed"
+                  >
+                    {t.contact.form.activationMessage}
+                  </div>
+                )}
+
+                {submitStatus === 'error' && (
+                  <div
+                    role="alert"
+                    className="p-3 rounded-xl bg-amberAccent/10 border border-amberAccent/35 text-xs text-amberAccent leading-relaxed"
+                  >
+                    {t.contact.form.errorMessage}
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full brand-cta text-xs sm:text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/60"
+                    disabled={isSending}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full brand-cta text-xs sm:text-sm font-medium disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/60"
                   >
-                    <span>{t.contact.form.submitButton}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    {isSending ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                        <span>{t.contact.form.sendingButton}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{t.contact.form.submitButton}</span>
+                        <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                      </>
+                    )}
                   </button>
 
-                  {(name || senderEmail || message || Object.keys(errors).length > 0) && (
+                  {(name || senderEmail || message || Object.keys(errors).length > 0) && !isSending && (
                     <button
                       type="button"
                       onClick={handleReset}

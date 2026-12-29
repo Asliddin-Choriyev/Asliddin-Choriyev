@@ -314,17 +314,22 @@ export const uiTranslations: Record<Locale, UiTranslation> = {
       form: {
         heading: 'Send a message',
         helperNote:
-          'Prepares a pre-filled email draft in your default email app — no message is sent through a server.',
+          'Sends your message directly to my email inbox from this page — no email app needed.',
         nameLabel: 'Your name',
         namePlaceholder: 'Alex Morgan',
         emailLabel: 'Your email',
         emailPlaceholder: 'name@example.com',
         messageLabel: 'Message',
         messagePlaceholder: 'Write a short note about the opportunity or project...',
-        submitButton: 'Open email app',
+        submitButton: 'Send message',
+        sendingButton: 'Sending...',
         resetButton: 'Clear form',
         successMessage:
-          'Email draft prepared — your email app is opening so you can review and send it, or email asliddinchoriyev0828@gmail.com directly.',
+          'Message sent — thank you! I will reply to your email soon.',
+        activationMessage:
+          'A one-time activation email has been sent to asliddinchoriyev0828@gmail.com. Click "Activate Form" in that email once, and all messages will arrive directly.',
+        errorMessage:
+          'Could not send the message right now. Please try again or email asliddinchoriyev0828@gmail.com directly.',
         errors: {
           nameRequired: 'Please enter your name.',
           emailRequired: 'Please enter your email address.',
@@ -666,19 +671,24 @@ export const uiTranslations: Record<Locale, UiTranslation> = {
         Telegram: 'Telegram',
       },
       form: {
-        heading: 'Xabar yozish',
+        heading: 'Xabar yuborish',
         helperNote:
-          'Qurilmangizdagi pochta ilovasida tayyor xat qoralamasini ochadi — xabar server orqali yuborilmaydi.',
+          'Xabaringiz hech qanday pochta ilovasini ochmasdan, shu sahifaning o‘zidan to‘g‘ridan-to‘g‘ri emailimga yuboriladi.',
         nameLabel: 'Ismingiz',
         namePlaceholder: 'Sardor Karimov',
         emailLabel: 'Email manzilingiz',
         emailPlaceholder: 'ism@misol.uz',
         messageLabel: 'Xabar',
         messagePlaceholder: 'Taklif yoki loyiha haqida qisqacha yozing...',
-        submitButton: 'Pochta ilovasini ochish',
+        submitButton: 'Xabarni yuborish',
+        sendingButton: 'Yuborilmoqda...',
         resetButton: 'Formani tozalash',
         successMessage:
-          'Xat qoralamasi tayyorlandi — uni ko‘rib chiqib yuborish uchun pochta ilovangiz ochilmoqda (yoki bevosita asliddinchoriyev0828@gmail.com manziliga yozing).',
+          'Xabaringiz muvaffaqiyatli yuborildi — rahmat! Tez orada emailingizga javob beraman.',
+        activationMessage:
+          'asliddinchoriyev0828@gmail.com pochtasiga bir martalik faollashtirish xati yuborildi. Pochtadagi "Activate Form" tugmasini bir marta bossangiz, keyingi barcha xabarlar to‘g‘ridan-to‘g‘ri keladi.',
+        errorMessage:
+          'Xabarni yuborishda xatolik yuz berdi. Iltimos, qayta urinib ko‘ring yoki bevosita asliddinchoriyev0828@gmail.com manziliga yozing.',
         errors: {
           nameRequired: 'Ismingizni kiriting.',
           emailRequired: 'Email manzilingizni kiriting.',
@@ -1020,19 +1030,24 @@ export const uiTranslations: Record<Locale, UiTranslation> = {
         Telegram: 'Telegram',
       },
       form: {
-        heading: 'Написать сообщение',
+        heading: 'Отправить сообщение',
         helperNote:
-          'Подготавливает заполненный черновик письма в вашем почтовом приложении — сообщение не отправляется через сервер.',
+          'Отправляет сообщение напрямую на мою почту прямо с сайта — открывать почтовый клиент не нужно.',
         nameLabel: 'Ваше имя',
         namePlaceholder: 'Алексей Смирнов',
         emailLabel: 'Ваш email',
         emailPlaceholder: 'name@example.com',
         messageLabel: 'Сообщение',
         messagePlaceholder: 'Коротко напишите о вакансии, стажировке или проекте...',
-        submitButton: 'Открыть почтовый клиент',
+        submitButton: 'Отправить сообщение',
+        sendingButton: 'Отправка...',
         resetButton: 'Очистить форму',
         successMessage:
-          'Черновик письма подготовлен — открывается ваше почтовое приложение для проверки и отправки (либо напишите напрямую на asliddinchoriyev0828@gmail.com).',
+          'Сообщение успешно отправлено — спасибо! Я отвечу на ваш email в ближайшее время.',
+        activationMessage:
+          'На почту asliddinchoriyev0828@gmail.com отправлено разовое письмо активации формы. Нажмите в нём "Activate Form" один раз, и все сообщения будут приходить напрямую.',
+        errorMessage:
+          'Не удалось отправить сообщение. Пожалуйста, попробуйте ещё раз или напишите напрямую на asliddinchoriyev0828@gmail.com.',
         errors: {
           nameRequired: 'Укажите ваше имя.',
           emailRequired: 'Укажите ваш email.',

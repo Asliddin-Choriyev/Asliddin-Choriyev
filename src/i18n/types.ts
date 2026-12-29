@@ -257,8 +257,11 @@ export interface UiTranslation {
       messageLabel: string;
       messagePlaceholder: string;
       submitButton: string;
+      sendingButton: string;
       resetButton: string;
       successMessage: string;
+      activationMessage: string;
+      errorMessage: string;
       errors: {
         nameRequired: string;
         emailRequired: string;
