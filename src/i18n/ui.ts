@@ -326,8 +326,6 @@ export const uiTranslations: Record<Locale, UiTranslation> = {
         resetButton: 'Clear form',
         successMessage:
           'Message sent — thank you! I will reply to your email soon.',
-        activationMessage:
-          'A one-time activation email has been sent to asliddinchoriyev0828@gmail.com. Click "Activate Form" in that email once, and all messages will arrive directly.',
         errorMessage:
           'Could not send the message right now. Please try again or email asliddinchoriyev0828@gmail.com directly.',
         errors: {
@@ -685,8 +683,6 @@ export const uiTranslations: Record<Locale, UiTranslation> = {
         resetButton: 'Formani tozalash',
         successMessage:
           'Xabaringiz muvaffaqiyatli yuborildi — rahmat! Tez orada emailingizga javob beraman.',
-        activationMessage:
-          'asliddinchoriyev0828@gmail.com pochtasiga bir martalik faollashtirish xati yuborildi. Pochtadagi "Activate Form" tugmasini bir marta bossangiz, keyingi barcha xabarlar to‘g‘ridan-to‘g‘ri keladi.',
         errorMessage:
           'Xabarni yuborishda xatolik yuz berdi. Iltimos, qayta urinib ko‘ring yoki bevosita asliddinchoriyev0828@gmail.com manziliga yozing.',
         errors: {
@@ -1044,8 +1040,6 @@ export const uiTranslations: Record<Locale, UiTranslation> = {
         resetButton: 'Очистить форму',
         successMessage:
           'Сообщение успешно отправлено — спасибо! Я отвечу на ваш email в ближайшее время.',
-        activationMessage:
-          'На почту asliddinchoriyev0828@gmail.com отправлено разовое письмо активации формы. Нажмите в нём "Activate Form" один раз, и все сообщения будут приходить напрямую.',
         errorMessage:
           'Не удалось отправить сообщение. Пожалуйста, попробуйте ещё раз или напишите напрямую на asliddinchoriyev0828@gmail.com.',
         errors: {

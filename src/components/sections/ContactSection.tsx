@@ -11,6 +11,7 @@ interface FormErrors {
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const WEB3FORMS_ACCESS_KEY = 'f159b430-88d3-497e-b514-9f66769f3568';
 
 export const ContactSection: React.FC = () => {
   const { t } = useLanguage();
@@ -22,7 +23,7 @@ export const ContactSection: React.FC = () => {
   const [honey, setHoney] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSending, setIsSending] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'activation' | 'error'>('idle');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
   const email = CONTACT_DETAILS.email;
   const directProfiles = socialLinks.filter((link) => link.platform !== 'Email');
@@ -82,22 +83,21 @@ export const ContactSection: React.FC = () => {
     setIsSending(true);
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
+      const formData = new FormData();
+      formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+      formData.append('from_name', 'Asliddin Choriyev Portfolio');
+      formData.append('subject', `Portfolio Message — ${name.trim()}`);
+      formData.append('name', name.trim());
+      formData.append('email', senderEmail.trim());
+      formData.append('replyto', senderEmail.trim());
+      formData.append('message', message.trim());
+
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: senderEmail.trim(),
-          message: message.trim(),
-          _replyto: senderEmail.trim(),
-          _subject: `Portfolio Message — ${name.trim()}`,
-          _template: 'table',
-          _captcha: 'false',
-          _honey: honey,
-        }),
+        body: formData,
       });
 
       const data: { success?: boolean | string; message?: string } | null = await response
@@ -113,8 +113,6 @@ export const ContactSection: React.FC = () => {
         setSenderEmail('');
         setMessage('');
         setErrors({});
-      } else if (data?.message && /activat/i.test(data.message)) {
-        setSubmitStatus('activation');
       } else {
         setSubmitStatus('error');
       }
@@ -408,15 +406,6 @@ export const ContactSection: React.FC = () => {
                     className="p-3 rounded-xl bg-emeraldAccent/10 border border-emeraldAccent/30 text-xs text-emeraldAccent leading-relaxed"
                   >
                     {t.contact.form.successMessage}
-                  </div>
-                )}
-
-                {submitStatus === 'activation' && (
-                  <div
-                    role="status"
-                    className="p-3 rounded-xl bg-amberAccent/10 border border-amberAccent/35 text-xs text-amberAccent leading-relaxed"
-                  >
-                    {t.contact.form.activationMessage}
                   </div>
                 )}
 

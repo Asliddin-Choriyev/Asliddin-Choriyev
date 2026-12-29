@@ -260,7 +260,6 @@ export interface UiTranslation {
       sendingButton: string;
       resetButton: string;
       successMessage: string;
-      activationMessage: string;
       errorMessage: string;
       errors: {
         nameRequired: string;
