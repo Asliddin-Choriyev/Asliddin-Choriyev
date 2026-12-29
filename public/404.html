@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page Not Found | Asliddin Choriyev</title>
+    <meta name="theme-color" content="#08090D" />
+    <link rel="icon" href="/images/circleLogo.png" type="image/png" />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background-color: #08090d;
+        background-image: radial-gradient(
+          ellipse 70% 45% at 50% 0%,
+          rgba(0, 98, 220, 0.24),
+          transparent 70%
+        );
+        color: #f4f8ff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 34rem;
+        padding: 2.5rem 2rem;
+        border-radius: 1.5rem;
+        background: linear-gradient(180deg, #0d1526 0%, #0a101d 100%);
+        border: 1px solid rgba(0, 232, 252, 0.24);
+        box-shadow: 0 24px 64px -20px rgba(0, 40, 120, 0.55);
+        text-align: center;
+      }
+      .code {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #00e8fc;
+        margin-bottom: 0.75rem;
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: 1.85rem;
+        letter-spacing: -0.03em;
+      }
+      p {
+        margin: 0 auto 1.75rem;
+        max-width: 26rem;
+        color: #9bb0c9;
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.65rem 1.25rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+      .btn-primary {
+        background: linear-gradient(180deg, #0e76f6 0%, #0057c8 100%);
+        color: #ffffff;
+        border: 1px solid rgba(0, 232, 252, 0.45);
+      }
+      .btn-secondary {
+        background: #0e1729;
+        color: #f4f8ff;
+        border: 1px solid rgba(0, 232, 252, 0.22);
+      }
+      .langs {
+        margin-bottom: 1.5rem;
+        display: inline-flex;
+        gap: 0.35rem;
+        padding: 0.25rem;
+        border-radius: 9999px;
+        background: #070c17;
+        border: 1px solid rgba(0, 232, 252, 0.2);
+      }
+      .langs button {
+        border: 0;
+        background: transparent;
+        color: #9bb0c9;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.72rem;
+        padding: 0.3rem 0.65rem;
+        border-radius: 9999px;
+        cursor: pointer;
+      }
+      .langs button.active {
+        background: #0062dc;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="uz">UZ</button>
+        <button type="button" data-lang="ru">RU</button>
+      </div>
+      <div><span class="code" id="eyebrow">Error 404</span></div>
+      <h1 id="title">Page not found</h1>
+      <p id="desc">
+        The link you followed does not match an active page or section on this portfolio.
+      </p>
+      <div class="actions">
+        <a href="/" class="btn btn-primary" id="btn-home">Back to Homepage</a>
+        <a href="/#/cv" class="btn btn-secondary" id="btn-cv">Open CV</a>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var copy = {
+          en: {
+            docTitle: '404 — Page Not Found | Asliddin Choriyev',
+            eyebrow: 'Error 404',
+            title: 'Page not found',
+            desc: 'The link you followed does not match an active page or section on this portfolio.',
+            home: 'Back to Homepage',
+            cv: 'Open CV'
+          },
+          uz: {
+            docTitle: '404 — Sahifa topilmadi | Asliddin Choriyev',
+            eyebrow: 'Xato 404',
+            title: 'Sahifa topilmadi',
+            desc: 'Siz ochgan manzil ushbu portfoliodagi mavjud sahifa yoki bo‘limga mos kelmadi.',
+            home: 'Bosh sahifaga qaytish',
+            cv: 'CV sahifasi'
+          },
+          ru: {
+            docTitle: '404 — Страница не найдена | Аслиддин Чориев',
+            eyebrow: 'Ошибка 404',
+            title: 'Страница не найдена',
+            desc: 'Указанный адрес не соответствует активной странице или разделу этого портфолио.',
+            home: 'На главную',
+            cv: 'Открыть резюме'
+          }
+        };
+        function apply(lang) {
+          var c = copy[lang] || copy.en;
+          document.documentElement.lang = lang;
+          document.title = c.docTitle;
+          document.getElementById('eyebrow').textContent = c.eyebrow;
+          document.getElementById('title').textContent = c.title;
+          document.getElementById('desc').textContent = c.desc;
+          document.getElementById('btn-home').textContent = c.home;
+          document.getElementById('btn-cv').textContent = c.cv;
+          var btns = document.querySelectorAll('[data-lang]');
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+          }
+        }
+        var current = 'en';
+        try {
+          var saved = localStorage.getItem('asliddin_portfolio_locale');
+          if (saved === 'en' || saved === 'uz' || saved === 'ru') current = saved;
+        } catch (e) {}
+        apply(current);
+        var btns = document.querySelectorAll('[data-lang]');
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].addEventListener('click', function () {
+            var next = this.getAttribute('data-lang');
+            try {
+              localStorage.setItem('asliddin_portfolio_locale', next);
+            } catch (e) {}
+            apply(next);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

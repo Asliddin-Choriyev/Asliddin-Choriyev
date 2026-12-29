@@ -1,13 +1,37 @@
 export type ProjectStatus =
+  | 'Fully working'
+  | 'Partially working'
+  | 'In development'
   | 'Live Deployment'
-  | 'Active Build'
-  | 'Local Build · Unpublished'
-  | 'Functional · Pending Approval'
-  | 'Competition Prototype'
+  | 'MVP · Active Development'
+  | 'Active Development'
+  | 'Prototype · Config Required'
+  | 'Personal App · In Use'
+  | 'Local / Unpublished'
+  | 'Pending Approval'
+  | 'UI Build · Static'
+  | 'Experiment · Prototype'
   | 'Completed'
   | 'Archived';
 
+export type ProjectTier = 'selected' | 'experiment';
+
 export type ContentVisibility = 'published' | 'draft' | 'archived';
+
+export type ProjectDeviceType = 'Desktop' | 'Tablet' | 'Mobile' | 'Overview';
+
+export interface ProjectMediaImage {
+  src: string;
+  alt: string;
+  device?: ProjectDeviceType;
+  caption?: string;
+}
+
+export interface ProjectMedia {
+  thumbnail: string;
+  thumbnailAlt: string;
+  gallery: ProjectMediaImage[];
+}
 
 export interface ProjectOwnership {
   nature: 'Individual' | 'Collaborative';
@@ -25,10 +49,14 @@ export interface ProjectLink {
 export interface ProjectEntry {
   id: string;
   slug: string;
+  tier?: ProjectTier;
   title: string;
   tagline: string;
+  cardSummary: string;
+  cardHighlights: string[];
   summary: string;
   primaryCategory: string;
+  architectureFlow: [string, string, string];
   tags: string[];
   status: ProjectStatus;
   statusNote: string;
@@ -42,4 +70,5 @@ export interface ProjectEntry {
     currentScope?: string;
   };
   evidenceAndLinks?: ProjectLink[];
+  media?: ProjectMedia;
 }

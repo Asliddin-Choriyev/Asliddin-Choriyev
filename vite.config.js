@@ -9,4 +9,18 @@ export default defineConfig({
     react(),
   ],
   base: './',
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'lucide-react'],
+          i18n: [
+            './src/i18n/ui.ts',
+            './src/i18n/projects-selected-i18n.ts',
+            './src/i18n/cvData.json',
+          ],
+        },
+      },
+    },
+  },
 });

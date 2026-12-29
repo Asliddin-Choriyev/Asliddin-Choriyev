@@ -6,30 +6,29 @@ export * from './types';
 export * from './validation';
 
 /**
- * Returns all published projects, filtered and validated.
+ * Returns the published portfolio projects (the 8 approved selected entries), validated cleanly.
  */
-export function getAllProjects(options?: { includeDrafts?: boolean }): ProjectEntry[] {
+export function getAllProjects(): ProjectEntry[] {
   return allRawProjects.filter((project) => {
     const validation = validateProject(project);
     if (!validation.valid && import.meta.env.DEV) {
       console.warn(`[Project Collection] Invalid project: ${project.id}`, validation.errors);
     }
 
-    if (options?.includeDrafts) {
-      return project.visibility !== 'archived';
-    }
-    return project.visibility === 'published';
+    return project.visibility === 'published' && (project.tier || 'selected') === 'selected';
   });
 }
 
+export function getSelectedProjects(): ProjectEntry[] {
+  return getAllProjects();
+}
+
 /**
- * Finds a project entry by its unique URL slug.
+ * Finds a published project entry by its unique URL slug.
  */
 export function getProjectBySlug(slug: string): ProjectEntry | undefined {
   const normalizedSlug = slug.trim().toLowerCase();
-  return getAllProjects({ includeDrafts: true }).find(
-    (project) => project.slug.toLowerCase() === normalizedSlug
-  );
+  return getAllProjects().find((project) => project.slug.toLowerCase() === normalizedSlug);
 }
 
 /**

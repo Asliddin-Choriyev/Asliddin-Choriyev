@@ -22,6 +22,10 @@ export function validateProject(project: unknown): ValidationResult {
     errors.push('Slug must be non-empty and contain only lowercase alphanumeric characters and hyphens');
   }
 
+  if (p.tier && !['selected', 'experiment'].includes(p.tier)) {
+    errors.push('Field "tier" must be either "selected" or "experiment"');
+  }
+
   if (!p.title || typeof p.title !== 'string' || p.title.trim() === '') {
     errors.push('Missing required field: title');
   }
@@ -43,16 +47,23 @@ export function validateProject(project: unknown): ValidationResult {
   }
 
   const validStatuses = [
+    'Fully working',
+    'Partially working',
+    'In development',
     'Live Deployment',
-    'Active Build',
-    'Local Build · Unpublished',
-    'Functional · Pending Approval',
-    'Competition Prototype',
+    'MVP · Active Development',
+    'Active Development',
+    'Prototype · Config Required',
+    'Personal App · In Use',
+    'Local / Unpublished',
+    'Pending Approval',
+    'UI Build · Static',
+    'Experiment · Prototype',
     'Completed',
     'Archived',
   ];
   if (!p.status || !validStatuses.includes(p.status)) {
-    errors.push(`Invalid status. Must be one of: ${validStatuses.join(', ')}`);
+    errors.push(`Invalid status "${p.status}". Must be one of: ${validStatuses.join(', ')}`);
   }
 
   const validVisibilities = ['published', 'draft', 'archived'];
@@ -71,6 +82,15 @@ export function validateProject(project: unknown): ValidationResult {
     }
     if (!Array.isArray(p.ownership.personalContribution)) {
       errors.push('Field "ownership.personalContribution" must be an array of strings');
+    }
+  }
+
+  if (p.media) {
+    if (!p.media.thumbnail || typeof p.media.thumbnail !== 'string') {
+      errors.push('Media object requires a valid thumbnail path');
+    }
+    if (!Array.isArray(p.media.gallery) || p.media.gallery.length === 0) {
+      errors.push('Media object requires a non-empty gallery array');
     }
   }
 

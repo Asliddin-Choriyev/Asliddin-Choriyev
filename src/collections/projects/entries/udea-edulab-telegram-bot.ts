@@ -3,48 +3,46 @@ import { ProjectEntry } from '../types';
 export const udeaEdulabTelegramBot: ProjectEntry = {
   id: 'proj-udea-edulab-bot',
   slug: 'udea-edulab-telegram-bot',
+  tier: 'selected',
   title: 'UDEA Edulab Telegram Bot',
-  tagline: 'Privacy-first Python Telegram bot integrated with the Edulab LMS API.',
+  tagline: 'Student-built Telegram bot for checking Edulab LMS schedules, grades, and study materials.',
+  cardSummary:
+    'Independent student-built Telegram tool for checking Edulab LMS schedules, grades, deadlines, and course PDFs.',
+  cardHighlights: [
+    'Quick Telegram access to timetable, subjects, grades, attendance, and deadlines',
+    'Course material browser with direct PDF delivery and optional academic alerts',
+    'Encrypted session tokens, /delete_my_data command, and UZ/EN/RU support',
+  ],
   summary:
-    'An independently developed, functioning Telegram bot companion integrated with the Edulab LMS API. Provides trilingual access to timetables, modules, grades, attendance, study materials, and opt-in deadline alerts inside Telegram—built to make daily academic checks faster rather than replacing the official LMS.',
+    'An independently built student Telegram bot that connects to the Edulab LMS so students can check everyday academic information directly in Telegram. It provides class timetables, subjects, grades, attendance, assignment deadlines, course PDFs, and opt-in reminders in Uzbek, English, and Russian, while storing session tokens in encrypted form and supporting instant data removal via /delete_my_data.',
   primaryCategory: 'Python & Telegram Bots',
-  tags: ['Python', 'python-telegram-bot 22', 'httpx', 'Fernet AES-128', 'Docker', 'pytest'],
-  status: 'Functional · Pending Approval',
+  architectureFlow: ['Telegram Chat (UZ/EN/RU)', 'Edulab LMS Connection', 'Encrypted Sessions'],
+  tags: ['Python', 'python-telegram-bot', 'httpx', 'REST API'],
+  status: 'Fully working',
   statusNote:
-    'Working containerized build with test suite; not publicly released while university permission is pending.',
+    'Fully working student-developed tool in active personal use; public release to other students awaits university permission.',
   visibility: 'published',
   ownership: {
     nature: 'Individual',
-    role: 'Independent Developer',
+    role: 'Student Developer',
     personalContribution: [
-      'Integrated asynchronously with the Edulab LMS API using python-telegram-bot v22 and httpx without exposing private endpoints or credentials',
-      'Implemented privacy-first session handling: zero password persistence, AES-128 Fernet encryption for active session tokens, login rate-limiting, and /delete_my_data hard erasure',
-      'Built trilingual (English, Uzbek, Russian) inline navigation for daily/weekly timetables, courses, assessments, grades, attendance, and direct PDF/slide downloads',
-      'Added opt-in morning deadline reminders, new lecture file alerts, grade update notifications, Docker configuration, and automated pytest checks',
+      'Edulab LMS sign-in flow with encrypted session token storage and /delete_my_data account removal',
+      'Telegram menus for timetables, subjects, grades, attendance, assignments, and assessments',
+      'Direct delivery of course PDF materials in chat across Uzbek, English, and Russian interfaces',
+      'Opt-in reminders for upcoming deadlines, new learning materials, and grade updates',
     ],
     disclaimer:
-      'This is an independent student-developed tool designed to make academic information easier to access alongside the official platform. UDEA does not officially endorse, own, or publicly adopt this project.',
+      'Built independently as a student convenience tool — not an official UDEA product, not endorsed by the university, and not intended to replace the Edulab LMS.',
   },
   technologies: {
-    actuallyUsed: [
-      'Python',
-      'python-telegram-bot 22',
-      'httpx',
-      'cryptography (Fernet)',
-      'pypdf / python-docx',
-      'Docker',
-      'pytest',
-    ],
+    actuallyUsed: ['Python', 'python-telegram-bot', 'httpx', 'cryptography', 'pypdf'],
   },
   capabilities: {
     workingCapabilities: [
-      'Daily (/today, /tomorrow, /next) and consolidated weekly (/timetable) class schedules',
-      'Enrolled courses, assessment weightings, grades, and attendance summaries',
-      'Interactive study folder browser with direct PDF and lecture slide access in Telegram',
-      'Opt-in deadline reminders plus new material and grade-change notifications',
-      'Zero password storage, AES-128 Fernet encrypted sessions, and trilingual (EN/UZ/RU) UI',
+      'LMS sign-in with encrypted session tokens and /delete_my_data removal',
+      'Timetable, grades, attendance, assignments, and PDF study material access in Telegram',
+      'Optional deadline, new-material, and grade-change notifications in Uzbek, English, and Russian',
     ],
-    currentScope:
-      'Functioning build awaiting formal university permission before any public release.',
+    currentScope: 'Working student tool in personal use; broader release is pending university permission.',
   },
 };

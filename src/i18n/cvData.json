@@ -1,0 +1,475 @@
+{
+  "contact": {
+    "email": "asliddinchoriyev0828@gmail.com",
+    "emailHref": "mailto:asliddinchoriyev0828@gmail.com",
+    "phoneDisplay": "+998 88 810 08 28",
+    "phoneHref": "tel:+998888100828",
+    "websiteDisplay": "asliddin-choriyev.uz",
+    "websiteUrl": "https://asliddin-choriyev.uz",
+    "githubDisplay": "github.com/Asliddin-Choriyev",
+    "githubUrl": "https://github.com/Asliddin-Choriyev",
+    "telegramDisplay": "@Choriyev_Asliddin",
+    "telegramUrl": "https://t.me/Choriyev_Asliddin"
+  },
+  "locales": {
+    "en": {
+      "documentTitle": "Curriculum Vitae",
+      "displayName": "Asliddin Choriyev",
+      "roleTitle": "Junior Software Developer",
+      "location": "Uzbekistan",
+      "pdfPath": "./Asliddin-Choriyev-CV-EN.pdf",
+      "pdfFileName": "Asliddin-Choriyev-CV-EN.pdf",
+      "contactLabels": {
+        "email": "Email",
+        "phone": "Phone",
+        "website": "Website",
+        "github": "GitHub",
+        "telegram": "Telegram",
+        "location": "Location"
+      },
+      "toolbar": {
+        "backToPortfolio": "Back to portfolio",
+        "cvLanguageLabel": "CV language",
+        "downloadActivePdf": "Download PDF (EN)",
+        "allVersionsLabel": "Download PDF:",
+        "printCv": "Print"
+      },
+      "sections": {
+        "contact": "Contact",
+        "summary": "Professional Summary",
+        "skills": "Technical Skills",
+        "projects": "Projects",
+        "education": "Education",
+        "languages": "Languages"
+      },
+      "summaryText": "Junior Software Developer focused on building practical applications across web, mobile, and automation. Independently develops React applications and Python scripts, while working with additional technologies through documentation and AI-assisted development. Has built functional projects across web, mobile, and Telegram-based applications.",
+      "skillTiers": [
+        {
+          "label": "Independent Development",
+          "items": "HTML, CSS, JavaScript, React, Vite, Python scripting, C++ algorithmic problem-solving"
+        },
+        {
+          "label": "Development Tools",
+          "items": "Git, GitHub — creating GitHub repositories and independently uploading and maintaining personal projects"
+        },
+        {
+          "label": "Documentation-Assisted Technologies",
+          "items": "TypeScript, REST API requests, aiogram (applied using official documentation and AI assistance)"
+        }
+      ],
+      "developmentApproach": {
+        "label": "Development Approach",
+        "description": "AI-assisted development — using AI coding agents alongside independent programming fundamentals to explore unfamiliar technologies, troubleshoot implementation challenges, and accelerate delivery across web, mobile, and automation projects."
+      },
+      "projects": [
+        {
+          "name": "Business Worlds",
+          "stack": "React, TypeScript, Vite",
+          "status": "Fully working",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/Business-Worlds",
+              "url": "https://github.com/Asliddin-Choriyev/Business-Worlds"
+            }
+          ],
+          "description": "Interactive web-based retail management simulation covering multi-round pricing, inventory, operations, and financial outcomes, with React dashboards and local browser session saves."
+        },
+        {
+          "name": "QuizBot",
+          "stack": "Python, aiogram, SQLite",
+          "status": "Fully working",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/quizbot",
+              "url": "https://github.com/Asliddin-Choriyev/quizbot"
+            }
+          ],
+          "description": "Telegram bot for running individual timed multiple-choice quizzes with validated Excel/CSV question imports, post-test mistake review, admin controls, and Excel score exports."
+        },
+        {
+          "name": "DayOS Mobile",
+          "stack": "React Native, Expo, JavaScript, AsyncStorage",
+          "status": "Fully working",
+          "description": "Personal daily planner installed and used on my Android phone for organizing tasks, weekly goals, university class schedules, focus sessions, and 12-city Uzbekistan prayer-time reminders."
+        },
+        {
+          "name": "Qur'on Karim",
+          "stack": "React Native, Expo, TypeScript, SQLite",
+          "status": "Fully working",
+          "description": "Personal mobile application for Quran reading with transliteration and translations, offline verse audio downloads, memorization and Tasbih tracking in SQLite, daily prayer times, and Qibla direction."
+        },
+        {
+          "name": "UDEA Edulab Telegram Bot",
+          "stack": "Python, python-telegram-bot, REST API",
+          "status": "Fully working",
+          "description": "Independent student-built Telegram tool for checking Edulab LMS schedules, grades, attendance, deadlines, and course PDFs in Uzbek, English, and Russian with encrypted sessions (not an official UDEA product; public release awaits permission)."
+        },
+        {
+          "name": "UZEX AI Agent",
+          "stack": "Python, Flask, SQLite, Pandas",
+          "status": "Partially working",
+          "links": [
+            {
+              "label": "ai-uzex.vercel.app",
+              "url": "https://ai-uzex.vercel.app"
+            },
+            {
+              "label": "github.com/Asliddin-Choriyev/uzex-ai",
+              "url": "https://github.com/Asliddin-Choriyev/uzex-ai"
+            }
+          ],
+          "description": "Web prototype connecting a Flask and SQLite query interface to an OpenAI-compatible LLM API for natural-language lookups over a synthetic commodity sample dataset (independent demo, not official UZEX data; live queries require external dataset files and an API key)."
+        },
+        {
+          "name": "Lingua Buddy",
+          "stack": "React, WebRTC, Node.js, Socket.IO",
+          "status": "Partially working",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/Lingua-Buddy",
+              "url": "https://github.com/Asliddin-Choriyev/Lingua-Buddy"
+            }
+          ],
+          "description": "Early-stage 1:1 language-exchange MVP matching two active browser sessions in memory by native and target language over Socket.IO signaling for local WebRTC video call testing."
+        },
+        {
+          "name": "Taxi Platform",
+          "stack": "React, TypeScript, Leaflet, Express, SQLite",
+          "status": "In development",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/Taxi-Platform",
+              "url": "https://github.com/Asliddin-Choriyev/Taxi-Platform"
+            }
+          ],
+          "description": "Map-based multi-role ride-booking web prototype in development: passenger, driver, and admin map views and demo fare estimates on local SQLite data are implemented, while full trip flows, authentication, and deployment remain planned."
+        }
+      ],
+      "education": {
+        "institution": "University of Digital Economics and Agrotechnologies (UDEA), Uzbekistan",
+        "programmeLabel": "Programme",
+        "major": "IT for Business",
+        "stageLabel": "Current stage",
+        "stage": "Foundation in Digital Technologies — Year 1",
+        "collaboration": "Academic collaboration: Coventry University, United Kingdom",
+        "formatAndLanguage": "Full-time · English"
+      },
+      "languages": [
+        {
+          "language": "Uzbek",
+          "proficiency": "Native"
+        },
+        {
+          "language": "English",
+          "proficiency": "B2"
+        }
+      ]
+    },
+    "uz": {
+      "documentTitle": "Rezyume (CV)",
+      "displayName": "Asliddin Choriyev",
+      "roleTitle": "Junior Software Developer",
+      "location": "O‘zbekiston",
+      "pdfPath": "./Asliddin-Choriyev-CV-UZ.pdf",
+      "pdfFileName": "Asliddin-Choriyev-CV-UZ.pdf",
+      "contactLabels": {
+        "email": "Email",
+        "phone": "Telefon",
+        "website": "Veb-sayt",
+        "github": "GitHub",
+        "telegram": "Telegram",
+        "location": "Joylashuv"
+      },
+      "toolbar": {
+        "backToPortfolio": "Portfolioga qaytish",
+        "cvLanguageLabel": "CV tili",
+        "downloadActivePdf": "PDF yuklab olish (UZ)",
+        "allVersionsLabel": "PDF yuklab olish:",
+        "printCv": "Chop etish"
+      },
+      "sections": {
+        "contact": "Aloqa",
+        "summary": "Qisqacha kasbiy ma’lumot",
+        "skills": "Texnik ko‘nikmalar",
+        "projects": "Loyihalar",
+        "education": "Ta’lim",
+        "languages": "Tillar"
+      },
+      "summaryText": "Veb, mobil va avtomatlashtirish yo‘nalishlarida amaliy ilovalar yaratishga yo‘nalgan Junior Software Developer. React ilovalari va Python skriptlarini mustaqil ishlab chiqadi, qo‘shimcha texnologiyalarni esa rasmiy hujjatlar hamda AI yordamidagi ishlanmalar orqali qo‘llaydi. Veb, mobil va Telegram asosidagi ishlaydigan loyihalarni amalga oshirgan.",
+      "skillTiers": [
+        {
+          "label": "Mustaqil dasturlash",
+          "items": "HTML, CSS, JavaScript, React, Vite, Python skriptlari, C++ algoritmik masalalar yechish"
+        },
+        {
+          "label": "Dasturlash vositalari",
+          "items": "Git, GitHub — GitHub repozitoriylarini yaratish hamda shaxsiy loyihalarni mustaqil yuklash va yuritish"
+        },
+        {
+          "label": "Hujjatlar yordamida qo‘llaniladigan texnologiyalar",
+          "items": "TypeScript, REST API so‘rovlari, aiogram (rasmiy hujjatlar va AI ko‘magida qo‘llaniladi)"
+        }
+      ],
+      "developmentApproach": {
+        "label": "Ish yondashuvi",
+        "description": "AI yordamida dasturlash — veb, mobil va avtomatlashtirish loyihalarida notanish texnologiyalarni o‘rganish, amaliy muammolarni yechish va ishlab chiqishni tezlashtirish uchun mustaqil dasturlash asoslari bilan birga AI kodlash agentlaridan foydalanish."
+      },
+      "projects": [
+        {
+          "name": "Business Worlds",
+          "stack": "React, TypeScript, Vite",
+          "status": "To‘liq ishlaydi",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/Business-Worlds",
+              "url": "https://github.com/Asliddin-Choriyev/Business-Worlds"
+            }
+          ],
+          "description": "Narx belgilash, tovar zaxirasi, operatsiyalar va moliyaviy natijalarni bosqichma-bosqich modellashtiruvchi interaktiv chakana biznes veb-simulyatsiyasi; React tahlil oynalari va sessiyani brauzerda saqlash imkoniyatiga ega."
+        },
+        {
+          "name": "QuizBot",
+          "stack": "Python, aiogram, SQLite",
+          "status": "To‘liq ishlaydi",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/quizbot",
+              "url": "https://github.com/Asliddin-Choriyev/quizbot"
+            }
+          ],
+          "description": "Yakka tartibdagi vaqtli testlarni o‘tkazish, Excel/CSV savollar bazasini tekshirib yuklash, testdan keyingi xatolarni ko‘rib chiqish, admin boshqaruvi va natijalarni Excelga eksport qilish uchun Telegram bot."
+        },
+        {
+          "name": "DayOS Mobile",
+          "stack": "React Native, Expo, JavaScript, AsyncStorage",
+          "status": "To‘liq ishlaydi",
+          "description": "Android telefonimga o‘rnatilgan va har kuni vazifalar, haftalik maqsadlar, dars jadvali, fokus sessiyalari hamda O‘zbekistonning 12 shahri bo‘yicha namoz vaqti eslatmalari uchun ishlatiladigan shaxsiy rejalashtirgich."
+        },
+        {
+          "name": "Qur’on Karim",
+          "stack": "React Native, Expo, TypeScript, SQLite",
+          "status": "To‘liq ishlaydi",
+          "description": "Transliteratsiya va tarjimalar bilan Qur’on o‘qish, oyatlar audiosini oflayn yuklab olish, SQLite’da yodlash jarayoni va Tasbehni yuritish hamda namoz vaqtlari va Qiblani ko‘rsatish uchun shaxsiy mobil ilova."
+        },
+        {
+          "name": "UDEA Edulab Telegram Bot",
+          "stack": "Python, python-telegram-bot, REST API",
+          "status": "To‘liq ishlaydi",
+          "description": "Edulab LMS tizimidan dars jadvali, baholar, davomat, topshiriq muddatlari va PDF darsliklarni o‘zbek, ingliz hamda rus tillarida shifrlangan sessiya orqali ko‘rish uchun mustaqil talaba vositasi (rasmiy UDEA mahsuloti emas; ommaviy chiqarish ruxsat kutilmoqda)."
+        },
+        {
+          "name": "UZEX AI Agent",
+          "stack": "Python, Flask, SQLite, Pandas",
+          "status": "Qisman ishlaydi",
+          "links": [
+            {
+              "label": "ai-uzex.vercel.app",
+              "url": "https://ai-uzex.vercel.app"
+            },
+            {
+              "label": "github.com/Asliddin-Choriyev/uzex-ai",
+              "url": "https://github.com/Asliddin-Choriyev/uzex-ai"
+            }
+          ],
+          "description": "Sintetik tovar namunalari to‘plamiga tabiiy tilda qidiruv berish uchun Flask, SQLite va OpenAI-mos LLM API asosida yozilgan veb-prototip (mustaqil demo, rasmiy UZEX ma’lumotlari emas; jonli so‘rovlar uchun tashqi ma’lumot fayli va API kalit zarur)."
+        },
+        {
+          "name": "Lingua Buddy",
+          "stack": "React, WebRTC, Node.js, Socket.IO",
+          "status": "Qisman ishlaydi",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/Lingua-Buddy",
+              "url": "https://github.com/Asliddin-Choriyev/Lingua-Buddy"
+            }
+          ],
+          "description": "Ikki faol brauzer sessiyasini ona tili va o‘rganilayotgan til bo‘yicha xotirada moslashtirib, Socket.IO signaling orqali lokal WebRTC video qo‘ng‘iroqni sinovchi dastlabki 1:1 til almashish MVP loyihasi."
+        },
+        {
+          "name": "Taxi Platform",
+          "stack": "React, TypeScript, Leaflet, Express, SQLite",
+          "status": "Ishlab chiqilmoqda",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/Taxi-Platform",
+              "url": "https://github.com/Asliddin-Choriyev/Taxi-Platform"
+            }
+          ],
+          "description": "Ishlab chiqilayotgan xarita asosidagi ko‘p rolli buyurtma veb-prototipi: yo‘lovchi, haydovchi va admin xarita oynalari hamda lokal SQLite demo bazasida yo‘l haqi hisobi amalga oshirilgan, to‘liq safar oqimi va serverga joylash esa rejalashtirilgan."
+        }
+      ],
+      "education": {
+        "institution": "Raqamli iqtisodiyot va agrotexnologiyalar universiteti (UDEA), O‘zbekiston",
+        "programmeLabel": "Dastur",
+        "major": "IT for Business",
+        "stageLabel": "Joriy bosqich",
+        "stage": "Foundation in Digital Technologies — 1-kurs",
+        "collaboration": "Akademik hamkorlik: Coventry University, Buyuk Britaniya",
+        "formatAndLanguage": "Kunduzgi · Ingliz tili"
+      },
+      "languages": [
+        {
+          "language": "O‘zbek tili",
+          "proficiency": "Ona tili"
+        },
+        {
+          "language": "Ingliz tili",
+          "proficiency": "B2"
+        }
+      ]
+    },
+    "ru": {
+      "documentTitle": "Резюме (CV)",
+      "displayName": "Аслиддин Чориев",
+      "roleTitle": "Junior Software Developer",
+      "location": "Узбекистан",
+      "pdfPath": "./Asliddin-Choriyev-CV-RU.pdf",
+      "pdfFileName": "Asliddin-Choriyev-CV-RU.pdf",
+      "contactLabels": {
+        "email": "Email",
+        "phone": "Телефон",
+        "website": "Сайт",
+        "github": "GitHub",
+        "telegram": "Telegram",
+        "location": "Локация"
+      },
+      "toolbar": {
+        "backToPortfolio": "Назад в портфолио",
+        "cvLanguageLabel": "Язык резюме",
+        "downloadActivePdf": "Скачать PDF (RU)",
+        "allVersionsLabel": "Скачать PDF:",
+        "printCv": "Печать"
+      },
+      "sections": {
+        "contact": "Контакты",
+        "summary": "Профессиональный профиль",
+        "skills": "Технические навыки",
+        "projects": "Проекты",
+        "education": "Образование",
+        "languages": "Языки"
+      },
+      "summaryText": "Junior Software Developer, ориентированный на создание прикладных приложений для веба, мобильных устройств и автоматизации. Самостоятельно разрабатывает приложения на React и скрипты на Python, а дополнительные технологии применяет с опорой на документацию и AI-ассистированную разработку. Реализовал работающие проекты в сфере веба, мобильных приложений и Telegram-инструментов.",
+      "skillTiers": [
+        {
+          "label": "Самостоятельная разработка",
+          "items": "HTML, CSS, JavaScript, React, Vite, скрипты на Python, алгоритмические задачи на C++"
+        },
+        {
+          "label": "Инструменты разработки",
+          "items": "Git, GitHub — создание репозиториев на GitHub, самостоятельная загрузка и поддержка личных проектов"
+        },
+        {
+          "label": "Технологии с опорой на документацию",
+          "items": "TypeScript, запросы к REST API, aiogram (применяются с использованием официальной документации и помощи AI)"
+        }
+      ],
+      "developmentApproach": {
+        "label": "Рабочий подход",
+        "description": "AI-ассистированная разработка — применение AI-агентов в дополнение к базовым навыкам программирования для изучения незнакомых технологий, решения задач реализации и ускорения разработки веб-, мобильных и автоматизационных проектов."
+      },
+      "projects": [
+        {
+          "name": "Business Worlds",
+          "stack": "React, TypeScript, Vite",
+          "status": "Полностью работает",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/Business-Worlds",
+              "url": "https://github.com/Asliddin-Choriyev/Business-Worlds"
+            }
+          ],
+          "description": "Интерактивный веб-симулятор управления розничной компанией с пошаговыми решениями по ценам, запасам, операциям и финансам, аналитическими экранами на React и сохранением сессии в браузере."
+        },
+        {
+          "name": "QuizBot",
+          "stack": "Python, aiogram, SQLite",
+          "status": "Полностью работает",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/quizbot",
+              "url": "https://github.com/Asliddin-Choriyev/quizbot"
+            }
+          ],
+          "description": "Telegram-бот для проведения индивидуальных тестов на время с проверкой и импортом вопросов из Excel/CSV, разбором ошибок после сдачи, админ-меню и выгрузкой результатов в Excel."
+        },
+        {
+          "name": "DayOS Mobile",
+          "stack": "React Native, Expo, JavaScript, AsyncStorage",
+          "status": "Полностью работает",
+          "description": "Личный ежедневный планировщик, установленный и используемый на моём Android-смартфоне для ведения задач, недельных целей, учебного расписания, фокус-сессий и напоминаний о времени намаза для 12 городов Узбекистана."
+        },
+        {
+          "name": "Qur'on Karim",
+          "stack": "React Native, Expo, TypeScript, SQLite",
+          "status": "Полностью работает",
+          "description": "Личное мобильное приложение для чтения Корана с транслитерацией и переводами, офлайн-загрузкой аудио аятов, отслеживанием заучивания и тасбиха в SQLite, временем намаза и компасом Киблы."
+        },
+        {
+          "name": "UDEA Edulab Telegram Bot",
+          "stack": "Python, python-telegram-bot, REST API",
+          "status": "Полностью работает",
+          "description": "Самостоятельный студенческий Telegram-инструмент для просмотра расписания, оценок, посещаемости, дедлайнов и PDF-материалов Edulab LMS на трёх языках с шифрованием сессии (неофициальный проект; открытый доступ ожидает разрешения вуза)."
+        },
+        {
+          "name": "UZEX AI Agent",
+          "stack": "Python, Flask, SQLite, Pandas",
+          "status": "Частично работает",
+          "links": [
+            {
+              "label": "ai-uzex.vercel.app",
+              "url": "https://ai-uzex.vercel.app"
+            },
+            {
+              "label": "github.com/Asliddin-Choriyev/uzex-ai",
+              "url": "https://github.com/Asliddin-Choriyev/uzex-ai"
+            }
+          ],
+          "description": "Веб-прототип на Flask и SQLite с подключением OpenAI-совместимого LLM API для текстовых запросов на естественном языке к синтетической выборке товарных данных (не связан с официальными данными UZEX; живые запросы требуют файлов данных и API-ключа)."
+        },
+        {
+          "name": "Lingua Buddy",
+          "stack": "React, WebRTC, Node.js, Socket.IO",
+          "status": "Частично работает",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/Lingua-Buddy",
+              "url": "https://github.com/Asliddin-Choriyev/Lingua-Buddy"
+            }
+          ],
+          "description": "Ранний MVP языкового обмена 1:1 с сопоставлением двух активных браузерных сессий по языковой паре в памяти сервера через сигналинг Socket.IO для локальной проверки WebRTC-видеозвонков."
+        },
+        {
+          "name": "Taxi Platform",
+          "stack": "React, TypeScript, Leaflet, Express, SQLite",
+          "status": "В разработке",
+          "links": [
+            {
+              "label": "github.com/Asliddin-Choriyev/Taxi-Platform",
+              "url": "https://github.com/Asliddin-Choriyev/Taxi-Platform"
+            }
+          ],
+          "description": "Многоролевой веб-прототип заказа поездок в разработке: реализованы экраны с картой для пассажира, водителя и админа и демо-расчёт стоимости на локальной базе SQLite, а полный цикл поездок, авторизация и деплой запланированы."
+        }
+      ],
+      "education": {
+        "institution": "Университет цифровой экономики и агротехнологий (UDEA), Узбекистан",
+        "programmeLabel": "Программа",
+        "major": "IT for Business",
+        "stageLabel": "Текущий этап",
+        "stage": "Foundation in Digital Technologies — 1-й курс",
+        "collaboration": "Академическое партнёрство: Coventry University, Великобритания",
+        "formatAndLanguage": "Очная форма · Английский язык"
+      },
+      "languages": [
+        {
+          "language": "Узбекский",
+          "proficiency": "Родной"
+        },
+        {
+          "language": "Английский",
+          "proficiency": "B2"
+        }
+      ]
+    }
+  }
+}

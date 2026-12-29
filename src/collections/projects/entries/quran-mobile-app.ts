@@ -3,23 +3,32 @@ import { ProjectEntry } from '../types';
 export const quranMobileProject: ProjectEntry = {
   id: 'proj-quran-mobile-app',
   slug: 'quran-karim-mobile-app',
-  title: "Qur'on Karim — Offline-First Mobile App",
-  tagline: 'Modular React Native, Expo, and TypeScript mobile app with SQLite persistence and gapless audio.',
+  tier: 'selected',
+  title: "Qur'on Karim — Reading & Memorization App",
+  tagline: 'React Native and Expo mobile app for Quran reading, audio recitation, memorization tracking, and prayer times.',
+  cardSummary:
+    'Mobile app for Quran reading with translations, offline verse audio downloads, memorization tracking, and daily prayer times.',
+  cardHighlights: [
+    'Quran chapters with transliteration, translations, and verse audio downloads',
+    'Memorization (Hifz) progress tracking, difficult verses list, and Tasbih counter',
+    'Daily prayer times, local reminders, and Qibla compass',
+  ],
   summary:
-    'An independently built cross-platform mobile application written in TypeScript with React Native and Expo. Combines a local SQLite database (WAL mode), Zustand state management, offline audio caching, spaced-repetition memorization tracking, prayer times, and a magnetometer Qibla compass.',
+    'A personal mobile application built with React Native, Expo, and TypeScript for everyday Quran reading and memorization practice. Users can read chapters with transliteration and translations, play or download verse audio for offline listening, track memorization progress and difficult verses on the device, and check daily prayer times and Qibla direction.',
   primaryCategory: 'Mobile · React Native',
-  tags: ['React Native', 'Expo', 'TypeScript', 'expo-sqlite', 'Zustand', 'React Navigation', 'expo-av'],
-  status: 'Local Build · Unpublished',
-  statusNote: 'Developed locally across 60+ TypeScript modules; repository not yet published to GitHub.',
+  architectureFlow: ['React Native + Expo', 'Quran & Prayer APIs', 'Local SQLite Storage'],
+  tags: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
+  status: 'Fully working',
+  statusNote: 'Fully working personal mobile application built with Expo; unpublished on public app stores.',
   visibility: 'published',
   ownership: {
     nature: 'Individual',
-    role: 'Independent Mobile Developer',
+    role: 'Developer',
     personalContribution: [
-      'Architected 60+ modular TypeScript files across 12 screens, custom hooks, services, React Navigation (bottom tabs + stack), and Zustand stores',
-      'Designed an embedded expo-sqlite database (WAL mode) storing memorization (Hifz) progress, daily streaks, offline download metadata, and tasbih counters',
-      'Implemented gapless ayah audio playback via expo-av with background audio, mini-player overlay, A-B verse looping, playback speed control, and batch offline file caching',
-      'Integrated regional prayer time calculation (Adhan Hanafi/Karachi + Namozvaqti API), magnetometer Qibla compass (expo-sensors), and 7-day local prayer notifications',
+      'Multi-screen mobile navigation for Quran reading, transliteration, and translations',
+      'Verse audio playback with local downloads for offline listening',
+      'Local SQLite tracking for memorization progress, difficult verses, study streaks, and Tasbih',
+      'Daily prayer times, local notifications, and a sensor-based Qibla compass',
     ],
   },
   technologies: {
@@ -27,8 +36,7 @@ export const quranMobileProject: ProjectEntry = {
       'React Native',
       'Expo',
       'TypeScript',
-      'expo-sqlite',
-      'Zustand',
+      'SQLite (expo-sqlite)',
       'React Navigation',
       'expo-av',
       'expo-notifications',
@@ -36,12 +44,11 @@ export const quranMobileProject: ProjectEntry = {
   },
   capabilities: {
     workingCapabilities: [
-      'Gapless audio playback (expo-av) with A-B verse loop, speed control, and persistent mini-player',
-      'Offline batch audio downloader with file-size integrity verification and storage manager',
-      'SQLite-backed Hifz memorization progress, SM-2 spaced repetition review, and streak tracking',
-      'Location-based prayer times, 7-day local notification scheduling, and magnetometer Qibla compass',
+      'Quran text, transliteration, and translations loaded from an external API',
+      'Verse audio playback and offline audio download management',
+      'Memorization progress, difficult verse bookmarks, streaks, and Tasbih stored in SQLite',
+      'Prayer times (Namozvaqti with local calculation backup), reminders, and Qibla compass',
     ],
-    currentScope:
-      'Local mobile codebase tested via Expo / Android builds; not yet pushed to a public GitHub repository or app store.',
+    currentScope: 'Personal mobile app working in local use; not published to app stores.',
   },
 };

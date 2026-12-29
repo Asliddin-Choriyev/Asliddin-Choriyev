@@ -1,60 +1,63 @@
 export type ProjectCategory =
   | 'All'
+  | 'Web & Full-Stack'
   | 'Mobile · React Native'
   | 'Python & Telegram Bots'
   | 'Backend & Applied AI'
-  | 'Web & Mini Apps';
+  | 'React Mini-Apps'
+  | 'JavaScript & API Utilities'
+  | 'Responsive Web & UI Builds';
+
+export type SkillProficiency =
+  | 'Independent Development'
+  | 'Development Tools'
+  | 'Documentation-Assisted'
+  | 'Foundational Knowledge';
 
 export interface EducationInfo {
   institution: string;
+  major: string;
+  stage: string;
   collaborator: string;
-  programme: string;
+  format: string;
+  language: string;
   location: string;
   overview: string;
-  note?: string;
 }
 
-export interface SkillItem {
-  name: string;
-  context: string;
-  level?: 'Practical' | 'Foundational';
+export interface SkillNote {
+  label: string;
+  detail: string;
 }
 
 export interface SkillGroup {
   id: string;
   title: string;
+  level: SkillProficiency;
+  technologies: string[];
   description: string;
-  skills: SkillItem[];
-}
-
-export interface ActivityItem {
-  id: string;
-  title: string;
-  organization: string;
-  category: 'Competitive Programming';
-  participationType: string;
-  description: string;
-  highlights: string[];
+  notes?: SkillNote[];
 }
 
 export interface SocialLink {
-  platform: 'Email' | 'GitHub' | 'Telegram';
+  platform: 'Email' | 'Phone' | 'GitHub' | 'Telegram';
   url: string;
   handle: string;
   label: string;
 }
 
+export interface EngineeringPrinciple {
+  title: string;
+  detail: string;
+}
+
 export interface ProfileData {
   name: string;
   role: string;
-  specialization: string;
   location: string;
-  university: string;
-  collaborator: string;
-  programme: string;
-  headline: string;
-  shortDescription: string;
+  heroHeadlinePrefix: string;
+  heroHeadlineAccent: string;
+  heroLead: string;
   narrativeBio: string[];
-  interests: string[];
-  currentFocus: string[];
+  principles: EngineeringPrinciple[];
 }

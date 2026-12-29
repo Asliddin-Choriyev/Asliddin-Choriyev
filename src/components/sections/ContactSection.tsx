@@ -1,12 +1,29 @@
 import React, { useState } from 'react';
-import { socialLinks } from '../../data/socials';
+import { CONTACT_DETAILS, socialLinks } from '../../data/socials';
 import { GitHubIcon, TelegramIcon } from '../common/Icons';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileText, Mail, Phone, AlertCircle } from 'lucide-react';
+import { useLanguage } from '../../i18n';
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const ContactSection: React.FC = () => {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
-  const email = 'asliddinchoriyev0828@gmail.com';
-  const externalProfiles = socialLinks.filter((link) => link.platform !== 'Email');
+
+  const [name, setName] = useState('');
+  const [senderEmail, setSenderEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [draftPrepared, setDraftPrepared] = useState(false);
+
+  const email = CONTACT_DETAILS.email;
+  const directProfiles = socialLinks.filter((link) => link.platform !== 'Email');
 
   const copyEmail = async () => {
     try {
@@ -18,103 +35,336 @@ export const ContactSection: React.FC = () => {
     }
   };
 
+  const validateForm = (): FormErrors => {
+    const nextErrors: FormErrors = {};
+    const trimmedName = name.trim();
+    const trimmedEmail = senderEmail.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName) {
+      nextErrors.name = t.contact.form.errors.nameRequired;
+    }
+
+    if (!trimmedEmail) {
+      nextErrors.email = t.contact.form.errors.emailRequired;
+    } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
+      nextErrors.email = t.contact.form.errors.emailInvalid;
+    }
+
+    if (!trimmedMessage) {
+      nextErrors.message = t.contact.form.errors.messageRequired;
+    } else if (trimmedMessage.length < 10) {
+      nextErrors.message = t.contact.form.errors.messageTooShort;
+    }
+
+    return nextErrors;
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setDraftPrepared(false);
+
+    const validationErrors = validateForm();
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+
+    const subject = encodeURIComponent(`Portfolio Inquiry — ${name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${senderEmail.trim()}\n\n${message.trim()}`
+    );
+
+    setDraftPrepared(true);
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleReset = () => {
+    setName('');
+    setSenderEmail('');
+    setMessage('');
+    setErrors({});
+    setDraftPrepared(false);
+  };
+
   return (
     <section id="contact" className="py-16 md:py-24 border-t border-content-border">
       <div className="studio-container">
-        <div className="rounded-3xl specular-surface brand-top-beam relative overflow-hidden p-7 sm:p-10 md:p-14">
+        <div className="min-w-0 rounded-3xl specular-surface brand-top-beam relative overflow-hidden p-5 sm:p-10 md:p-14">
           <div
             className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brandCobalt/15 blur-3xl"
             aria-hidden="true"
           />
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Callout */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 font-mono text-[11px] text-content-muted tracking-[0.14em] uppercase">
-                <span className="text-brandCyan font-medium">06</span>
-                <span className="w-3.5 h-px bg-brandCyan/35" aria-hidden="true" />
-                <span className="text-content-secondary">Contact</span>
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start min-w-0">
+            {/* Left Callout & Direct Profiles */}
+            <div className="lg:col-span-6 min-w-0 space-y-7">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2.5 font-mono text-[11px] text-content-muted tracking-[0.14em] uppercase">
+                  <span className="text-brandCyan font-medium">05</span>
+                  <span className="w-5 h-px bg-brandCyan/35" aria-hidden="true" />
+                </div>
+
+                <div className="space-y-3">
+                  <h2 className="text-3xl sm:text-4xl md:text-[2.35rem] font-semibold tracking-[-0.035em] text-content-primary leading-[1.12]">
+                    {t.contact.title}
+                  </h2>
+                  <p className="text-sm sm:text-[15px] text-content-secondary leading-relaxed max-w-lg">
+                    {t.contact.subtitle}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 min-w-0">
+                  <a
+                    href={`mailto:${email}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full brand-cta font-medium text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/60"
+                  >
+                    <span>{t.contact.sendEmailButton}</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    aria-label={t.contact.copyEmailAria}
+                    className="inline-flex items-center gap-2 max-w-full min-w-0 px-3.5 sm:px-4 py-2.5 rounded-full bg-[#0E1729] hover:bg-brandCobalt/16 text-content-primary font-mono text-xs border border-brandCyan/22 hover:border-brandCyan/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/50"
+                  >
+                    {copied ? (
+                      <>
+                        <Check
+                          className="w-3.5 h-3.5 text-emeraldAccent shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="text-emeraldAccent truncate">
+                          {t.contact.copiedLabel}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-content-secondary truncate min-w-0">{email}</span>
+                        <Copy
+                          className="w-3.5 h-3.5 text-brandCyan/75 shrink-0"
+                          aria-hidden="true"
+                        />
+                      </>
+                    )}
+                  </button>
+
+                  <a
+                    href="#/cv"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0E1729] hover:bg-brandCobalt/18 border border-brandCyan/22 hover:border-brandCyan/50 text-xs font-medium text-brandIce transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/60"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-brandCyan" aria-hidden="true" />
+                    <span>{t.contact.openCvButton}</span>
+                  </a>
+                </div>
               </div>
 
-              <div className="space-y-3">
-                <h2 className="text-3xl sm:text-4xl md:text-[2.65rem] font-semibold tracking-[-0.035em] text-content-primary leading-[1.1]">
-                  Let&rsquo;s build something{' '}
-                  <span className="font-serif italic font-normal brand-serif-accent text-[1.1em]">
-                    practical.
-                  </span>
-                </h2>
-                <p className="text-sm sm:text-[15px] text-content-secondary leading-relaxed max-w-lg">
-                  Open to junior software, React / React Native, and Python or Telegram bot development roles, internships, and technical collaborations.
-                </p>
-              </div>
+              {/* Profiles Ledger */}
+              <div className="pt-2">
+                <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brandCyan/85 mb-3">
+                  {t.contact.profilesHeading}
+                </span>
+                <div className="divide-y divide-content-border border-y border-content-border">
+                  {directProfiles.map((link) => {
+                    const isExternalWeb = link.url.startsWith('http');
+                    return (
+                      <a
+                        key={link.platform}
+                        href={link.url}
+                        target={isExternalWeb ? '_blank' : undefined}
+                        rel={isExternalWeb ? 'noopener noreferrer' : undefined}
+                        className="py-3 flex items-center justify-between gap-4 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/50 rounded-lg"
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <div className="w-9 h-9 rounded-full bg-[#0E1729] border border-brandCyan/20 group-hover:border-brandCyan/55 group-hover:bg-brandCobalt/20 flex items-center justify-center text-content-secondary group-hover:text-brandCyan transition-all shrink-0">
+                            {link.platform === 'GitHub' ? (
+                              <GitHubIcon className="w-4 h-4" />
+                            ) : link.platform === 'Phone' ? (
+                              <Phone className="w-4 h-4" aria-hidden="true" />
+                            ) : (
+                              <TelegramIcon className="w-4 h-4" />
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <span className="block text-sm font-medium text-content-primary group-hover:text-brandIce transition-colors">
+                              {t.contact.socialLabels[link.platform]}
+                            </span>
+                            <span className="block font-mono text-xs text-content-muted truncate">
+                              {link.handle}
+                            </span>
+                          </div>
+                        </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href={`mailto:${email}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full brand-cta font-medium text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/60"
-                >
-                  <span>Send an email</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0E1729] hover:bg-brandCobalt/16 text-content-primary font-mono text-xs border border-brandCyan/22 hover:border-brandCyan/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/50"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emeraldAccent" aria-hidden="true" />
-                      <span className="text-emeraldAccent">Copied to clipboard</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="text-content-secondary break-all">{email}</span>
-                      <Copy className="w-3.5 h-3.5 text-brandCyan/75 shrink-0" aria-hidden="true" />
-                    </>
-                  )}
-                </button>
+                        <ArrowUpRight
+                          className="w-4 h-4 text-content-muted group-hover:text-brandCyan transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
-            {/* Right Profiles Ledger */}
-            <div className="lg:col-span-5 w-full lg:pt-6">
-              <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-brandCyan/85 mb-3">
-                Profiles &amp; Channels
-              </span>
-              <div className="divide-y divide-content-border border-y border-content-border">
-                {externalProfiles.map((link) => (
-                  <a
-                    key={link.platform}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-4 flex items-center justify-between gap-4 group focus:outline-none"
-                  >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-9 h-9 rounded-full bg-[#0E1729] border border-brandCyan/20 group-hover:border-brandCyan/55 group-hover:bg-brandCobalt/20 flex items-center justify-center text-content-secondary group-hover:text-brandCyan transition-all shrink-0">
-                        {link.platform === 'GitHub' ? (
-                          <GitHubIcon className="w-4 h-4" />
-                        ) : (
-                          <TelegramIcon className="w-4 h-4" />
-                        )}
-                      </div>
-                      <div className="min-w-0">
-                        <span className="block text-sm font-medium text-content-primary group-hover:text-brandIce transition-colors">
-                          {link.label}
-                        </span>
-                        <span className="block font-mono text-xs text-content-muted truncate">
-                          {link.handle}
-                        </span>
-                      </div>
-                    </div>
+            {/* Right Validated Quick Email Composer */}
+            <div className="lg:col-span-6 min-w-0 w-full">
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="rounded-2xl bg-[#070D1A] border border-brandCyan/18 p-5 sm:p-6 space-y-4 min-w-0"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-brandCyan">
+                    <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <h3 className="text-sm sm:text-base font-semibold text-content-primary">
+                      {t.contact.form.heading}
+                    </h3>
+                  </div>
+                  <p className="text-xs text-content-muted leading-relaxed">
+                    {t.contact.form.helperNote}
+                  </p>
+                </div>
 
-                    <ArrowUpRight
-                      className="w-4 h-4 text-content-muted group-hover:text-brandCyan transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
-                      aria-hidden="true"
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="space-y-1.5 min-w-0">
+                    <label
+                      htmlFor="contact-name"
+                      className="block font-mono text-[11px] text-content-secondary"
+                    >
+                      {t.contact.form.nameLabel}
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                      }}
+                      placeholder={t.contact.form.namePlaceholder}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#0B1222] border text-xs sm:text-sm text-content-primary placeholder:text-content-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/50 ${
+                        errors.name
+                          ? 'border-amberAccent/70'
+                          : 'border-brandCyan/16 focus:border-brandCyan/50'
+                      }`}
                     />
-                  </a>
-                ))}
-              </div>
+                    {errors.name && (
+                      <p
+                        id="contact-name-error"
+                        role="alert"
+                        className="flex items-center gap-1.5 text-[11.5px] text-amberAccent"
+                      >
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{errors.name}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="space-y-1.5 min-w-0">
+                    <label
+                      htmlFor="contact-email"
+                      className="block font-mono text-[11px] text-content-secondary"
+                    >
+                      {t.contact.form.emailLabel}
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      value={senderEmail}
+                      onChange={(e) => {
+                        setSenderEmail(e.target.value);
+                        if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                      }}
+                      placeholder={t.contact.form.emailPlaceholder}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#0B1222] border text-xs sm:text-sm text-content-primary placeholder:text-content-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/50 ${
+                        errors.email
+                          ? 'border-amberAccent/70'
+                          : 'border-brandCyan/16 focus:border-brandCyan/50'
+                      }`}
+                    />
+                    {errors.email && (
+                      <p
+                        id="contact-email-error"
+                        role="alert"
+                        className="flex items-center gap-1.5 text-[11.5px] text-amberAccent"
+                      >
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{errors.email}</span>
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5 min-w-0">
+                  <label
+                    htmlFor="contact-message"
+                    className="block font-mono text-[11px] text-content-secondary"
+                  >
+                    {t.contact.form.messageLabel}
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={3}
+                    value={message}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                    }}
+                    placeholder={t.contact.form.messagePlaceholder}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-[#0B1222] border text-xs sm:text-sm text-content-primary placeholder:text-content-muted resize-y focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/50 ${
+                      errors.message
+                        ? 'border-amberAccent/70'
+                        : 'border-brandCyan/16 focus:border-brandCyan/50'
+                    }`}
+                  />
+                  {errors.message && (
+                    <p
+                      id="contact-message-error"
+                      role="alert"
+                      className="flex items-center gap-1.5 text-[11.5px] text-amberAccent"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.message}</span>
+                    </p>
+                  )}
+                </div>
+
+                {draftPrepared && (
+                  <div
+                    role="status"
+                    className="p-3 rounded-xl bg-emeraldAccent/10 border border-emeraldAccent/30 text-xs text-emeraldAccent leading-relaxed"
+                  >
+                    {t.contact.form.successMessage}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full brand-cta text-xs sm:text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/60"
+                  >
+                    <span>{t.contact.form.submitButton}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+
+                  {(name || senderEmail || message || Object.keys(errors).length > 0) && (
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="px-3 py-1.5 rounded-full font-mono text-xs text-content-muted hover:text-content-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brandCyan/50"
+                    >
+                      {t.contact.form.resetButton}
+                    </button>
+                  )}
+                </div>
+              </form>
             </div>
           </div>
         </div>

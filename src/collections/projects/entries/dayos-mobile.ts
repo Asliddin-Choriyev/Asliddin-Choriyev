@@ -3,44 +3,51 @@ import { ProjectEntry } from '../types';
 export const dayosMobileProject: ProjectEntry = {
   id: 'proj-dayos-mobile',
   slug: 'dayos-student-planner-mobile',
-  title: 'DayOS Mobile — Student Daily Planner',
-  tagline: 'Local-first React Native daily planner syncing university timetables, tasks, and local reminders.',
+  tier: 'selected',
+  title: 'DayOS Mobile — Personal Daily Planner',
+  tagline: 'Personal React Native and Expo planner installed and used daily on my Android phone.',
+  cardSummary:
+    'Personal daily planner installed and used on my Android phone for tasks, weekly goals, class schedules, and prayer times.',
+  cardHighlights: [
+    'Today, Week, Focus, Prayer, and Settings tabs saved locally on the device',
+    'Daily tasks, weekly goals, daily check-ins, and university class schedule',
+    '12-city prayer times via Namozvaqti.uz with local class and prayer reminders',
+  ],
   summary:
-    'A private, account-free iOS and Android daily planner built in React Native (developed across both Expo and bare React Native CLI with TypeScript). Combines daily priority tasks, university class schedules with commute buffers, regional timetable sync, and native device alarm notifications.',
+    'A personal mobile planner built with React Native and Expo that is installed and used daily on my Android phone. It keeps my class timetable, daily tasks and projects, weekly goals, daily check-ins, focus timer, and 12-city Uzbekistan prayer times (via Namozvaqti.uz) in one place with local device notifications.',
   primaryCategory: 'Mobile · React Native',
-  tags: ['React Native CLI', 'Expo', 'TypeScript', 'AsyncStorage', 'Native Notifications', 'REST API'],
-  status: 'Local Build · Unpublished',
-  statusNote: 'Personal mobile app used locally on device; source code kept local and not yet pushed to GitHub.',
+  architectureFlow: ['React Native + Expo', 'Namozvaqti.uz Lookup', 'Local Device Storage'],
+  tags: ['React Native', 'Expo', 'JavaScript', 'AsyncStorage'],
+  status: 'Fully working',
+  statusNote:
+    'Fully working personal application installed and actively used on my Android phone; kept unpublished.',
   visibility: 'published',
   ownership: {
     nature: 'Individual',
-    role: 'Independent Mobile Developer',
+    role: 'Developer',
     personalContribution: [
-      'Built a five-view mobile interface (Today, Week, Focus, Prayer, and Settings) across Expo and bare React Native CLI (TypeScript)',
-      'Implemented university timetable parsing and sync (subjects, classrooms, instructors, and configurable 50–70 minute commute buffers)',
-      'Integrated Namozvaqti.uz JSON endpoints across 12 Uzbekistan cities with offline fallback and manual time overrides persisted in AsyncStorage',
-      'Scheduled multi-day exact Android/iOS local notifications for classes, commute departure times, routines, and daily timetables without paid push services',
+      'Today, Week, Focus, Prayer, and Settings views in React Native and Expo with AsyncStorage persistence',
+      'Daily task and project lists, weekly goals, daily check-in prompts, and university class timetable',
+      'Prayer-time lookup for 12 Uzbekistan cities through Namozvaqti.uz',
+      'Local phone notifications for upcoming classes and prayer times',
     ],
   },
   technologies: {
     actuallyUsed: [
-      'React Native CLI',
+      'React Native',
       'Expo',
-      'TypeScript',
+      'JavaScript',
       'AsyncStorage',
-      'Native Notifications',
-      'WebView',
-      'REST API',
+      'expo-notifications',
+      'Namozvaqti.uz API',
     ],
   },
   capabilities: {
     workingCapabilities: [
-      'Today, Week, Focus, Prayer, and Settings views with on-device AsyncStorage persistence',
-      'University class schedule view with classroom/instructor metadata and commute buffer alerts',
-      'Regional timetable sync across 12 Uzbekistan cities with offline caching',
-      'Multi-day local device alarm and notification scheduling on Android and iOS',
+      'Today, Week, Focus, Prayer, and Settings screens stored locally on the phone',
+      'Tasks, projects, weekly goals, daily check-ins, and university timetable view',
+      '12-city Uzbekistan prayer-time lookup and local class/prayer notifications',
     ],
-    currentScope:
-      'Personal local-first mobile build; unpublished on GitHub and app stores.',
+    currentScope: 'Personal phone app in everyday use; source code is kept local and unpublished.',
   },
 };
